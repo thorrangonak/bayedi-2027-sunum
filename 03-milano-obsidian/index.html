@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name=\"robots\" content=\"noindex, nofollow\" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BAYEDİ — Milano Obsidian Architectural Shading Systems | 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #0E1012;
+    --obsidian-2: #16191D;
+    --obsidian-3: #1E2228;
+    --bronze: #C8A96E;
+    --bronze-bright: #DFC38D;
+    --bronze-dim: rgba(200, 169, 110, 0.30);
+    --bronze-faint: rgba(200, 169, 110, 0.10);
+    --ivory: #F2EFE9;
+    --ash: #9CA3AF;
+    --alabaster: #F6F3EC;
+    --alabaster-2: #ECE7DC;
+    --white: #FFFFFF;
+    --ink: #14171A;
+    --slate: #5A5E66;
+    --line-dark: rgba(242, 239, 233, 0.11);
+    --line-light: #DFDAD0;
+    --warn-bg: #F3E7CC;
+    --warn-ink: #7A5416;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --container: 1320px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--obsidian); }
+  body {
+    font-family: var(--sans);
+    background: var(--obsidian);
+    color: var(--ivory);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font-family: inherit; }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 36px;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+  .serif { font-family: var(--serif); }
+
+  /* ---------------- NAVIGATION ---------------- */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14, 16, 18, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--bronze-dim);
+  }
+  .nav-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 36px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .brand-link img { height: 40px; width: auto; }
+  .brand-meta {
+    border-left: 1px solid var(--bronze-dim);
+    padding-left: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    line-height: 1.35;
+  }
+  .brand-meta span { display: block; color: var(--ash); font-weight: 500; font-size: 9px; letter-spacing: 0.16em; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(242, 239, 233, 0.8);
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--bronze-bright); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--bronze-dim);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--ash);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 7px 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--bronze);
+    color: var(--obsidian);
+  }
+  .btn-outline-bronze {
+    border: 1px solid var(--bronze);
+    background: transparent;
+    color: var(--bronze-bright);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-outline-bronze:hover {
+    background: var(--bronze);
+    color: var(--obsidian);
+  }
+  .btn-solid-bronze {
+    border: 1px solid var(--bronze);
+    background: var(--bronze);
+    color: var(--obsidian);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-solid-bronze:hover {
+    background: var(--bronze-bright);
+    border-color: var(--bronze-bright);
+  }
+  .btn-obsidian {
+    border: 1px solid var(--obsidian);
+    background: var(--obsidian);
+    color: var(--bronze-bright);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-obsidian:hover { background: #1F242B; }
+
+  .mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--bronze-dim);
+    color: var(--ivory);
+    width: 40px; height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mobile-drawer {
+    display: none;
+    background: var(--obsidian-2);
+    border-bottom: 1px solid var(--bronze-dim);
+    padding: 18px 20px 24px;
+  }
+  .mobile-drawer.open { display: block; }
+  .mobile-drawer a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ivory);
+  }
+
+  /* ---------------- HERO: CINEMATIC SPOTLIGHT OBSIDIAN ---------------- */
+  .hero {
+    position: relative;
+    padding: 108px 24px 48px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(ellipse 130% 95% at 50% 60%, #1B1F26 0%, #0E1012 64%, #090A0C 100%);
+  }
+  .hero-frame {
+    position: relative;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid rgba(200, 169, 110, 0.42);
+    padding: 10px;
+  }
+  .hero-frame-inner {
+    border: 1px solid rgba(200, 169, 110, 0.18);
+    padding: 40px 44px 32px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 70% 55% at 50% 64%, rgba(200, 169, 110, 0.14) 0%, rgba(14, 16, 18, 0.2) 55%, transparent 80%);
+  }
+  .hero-kicker {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5.4vw, 72px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: #FFFFFF;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bronze-bright);
+  }
+  .diamond-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 240px;
+    margin: 20px auto 18px;
+  }
+  .diamond-rule span.line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+  }
+  .diamond-rule span.dia {
+    width: 7px; height: 7px;
+    background: var(--bronze-bright);
+    transform: rotate(45deg);
+  }
+  .hero-slogan {
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+    color: rgba(242, 239, 233, 0.9);
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ash);
+    max-width: 760px;
+    margin: 0 auto 24px;
+  }
+  .hero-ctas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .hero-visual {
+    position: relative;
+    border: 1px solid rgba(200, 169, 110, 0.34);
+    background: radial-gradient(ellipse 85% 95% at 50% 45%, #2B303A 0%, #16191F 60%, #0D0F12 100%);
+    overflow: hidden;
+    aspect-ratio: 2.38 / 1;
+    max-height: 440px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(223, 195, 141, 0.22) 0%, rgba(200, 169, 110, 0.05) 46%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-visual img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 70px;
+    background: linear-gradient(180deg, transparent, rgba(14, 16, 18, 0.72));
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hero-ribbon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 22px;
+    border-top: 1px solid var(--bronze-dim);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.18);
+  }
+  .ribbon-item {
+    padding: 16px 20px;
+    border-right: 1px solid var(--line-dark);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ribbon-item:last-child { border-right: none; }
+  .ri-val {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--bronze-bright);
+    line-height: 1;
+  }
+  .ri-lbl {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-align: right;
+  }
+
+  /* ---------------- SECTION HEADERS ---------------- */
+  .sec-dark {
+    padding: 92px 0;
+    background: var(--obsidian);
+    border-top: 1px solid var(--line-dark);
+  }
+  .sec-alabaster {
+    padding: 92px 0;
+    background: var(--alabaster);
+    color: var(--ink);
+    border-top: 2px solid var(--bronze);
+    border-bottom: 2px solid var(--bronze);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 40px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--bronze-dim);
+  }
+  .sec-alabaster .sec-head { border-bottom-color: rgba(20, 23, 26, 0.22); }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bronze-bright);
+    margin-bottom: 10px;
+  }
+  .sec-alabaster .eyebrow { color: #916D2E; }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.8vw, 50px);
+    font-weight: 500;
+    line-height: 1.04;
+    color: #FFFFFF;
+  }
+  .sec-title em { font-style: italic; font-weight: 400; color: var(--bronze-bright); }
+  .sec-alabaster .sec-title { color: var(--ink); }
+  .sec-alabaster .sec-title em { color: #8A672A; }
+  .sec-desc {
+    max-width: 440px;
+    font-size: 13.5px;
+    color: var(--ash);
+    line-height: 1.65;
+  }
+  .sec-alabaster .sec-desc { color: var(--slate); }
+
+  /* ---------------- DARK GALLERY SYSTEM LOOKBOOK ---------------- */
+  .system-tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .sys-tab {
+    background: var(--obsidian-2);
+    border: 1px solid var(--line-dark);
+    padding: 13px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sys-tab:hover { border-color: var(--bronze-dim); background: var(--obsidian-3); }
+  .sys-tab.active {
+    background: #1C1914;
+    border-color: var(--bronze);
+    border-top: 2px solid var(--bronze-bright);
+  }
+  .st-num {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--bronze);
+    font-weight: 600;
+  }
+  .st-code {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .st-cat {
+    font-size: 10px;
+    color: var(--ash);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lookbook-stage {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .lookbook-cinema {
+    position: relative;
+    border: 1px solid var(--bronze-dim);
+    background: #090B0D;
+    min-height: 470px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .lc-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s ease;
+  }
+  .lc-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 16, 18, 0.45) 0%, rgba(14, 16, 18, 0.08) 32%, rgba(14, 16, 18, 0.55) 60%, rgba(14, 16, 18, 0.94) 100%);
+  }
+  .lc-top-bar {
+    position: absolute;
+    top: 20px; left: 24px; right: 24px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .lc-badge {
+    background: rgba(14, 16, 18, 0.88);
+    border: 1px solid var(--bronze);
+    color: var(--bronze-bright);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+  }
+  .lc-body {
+    position: relative;
+    z-index: 3;
+    padding: 28px 30px;
+  }
+  .lc-sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .lc-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.02;
+    margin-bottom: 10px;
+  }
+  .lc-desc {
+    font-size: 13.5px;
+    color: rgba(242, 239, 233, 0.9);
+    max-width: 600px;
+    line-height: 1.62;
+  }
+
+  /* Warm Alabaster 3D Specimen Plate on Dark Surface */
+  .specimen-panel {
+    background: var(--obsidian-2);
+    border: 1px solid var(--bronze-dim);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sp-top {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .sp-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+  }
+  .sp-switches { display: flex; gap: 6px; }
+  .sp-sw {
+    background: transparent;
+    border: 1px solid var(--line-dark);
+    color: var(--ash);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sp-sw.active {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: var(--obsidian);
+  }
+  .sp-plate {
+    flex: 1;
+    background: var(--alabaster);
+    margin: 14px;
+    border: 1px solid rgba(200, 169, 110, 0.55);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 290px;
+  }
+  .sp-plate img {
+    max-width: 92%;
+    max-height: 310px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .sp-plate.photo-mode {
+    background: #121417;
+    padding: 0;
+  }
+  .sp-plate.photo-mode img {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  .sp-plate-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--obsidian);
+    color: var(--bronze-bright);
+    border: 1px solid var(--bronze);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+  .sp-actions {
+    padding: 0 14px 14px;
+    display: flex;
+    gap: 10px;
+  }
+  .sp-actions button { flex: 1; }
+
+  .lookbook-spec-bar {
+    margin-top: 16px;
+    background: var(--obsidian-2);
+    border: 1px solid var(--bronze-dim);
+    border-top: 2px solid var(--bronze);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .lsb-cell {
+    padding: 16px 22px;
+    border-right: 1px solid var(--line-dark);
+  }
+  .lsb-cell:last-child { border-right: none; }
+  .lsb-k {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .lsb-v {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* ---------------- INTERACTIVE VILLA ARCHITECTURAL MAP ---------------- */
+  .villa-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .villa-blueprint {
+    position: relative;
+    background: linear-gradient(180deg, #F8F5EE 0%, #ECE7DB 100%);
+    border: 1px solid var(--bronze);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 430px;
+  }
+  .villa-blueprint img {
+    width: 96%;
+    height: auto;
+    object-fit: contain;
+  }
+  .hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--obsidian);
+    border: 2px solid var(--bronze-bright);
+    color: var(--bronze-bright);
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(14, 16, 18, 0.38);
+    transition: all 0.22s ease;
+    z-index: 4;
+  }
+  .hotspot:hover, .hotspot.active {
+    background: var(--bronze);
+    color: var(--obsidian);
+    border-color: var(--obsidian);
+    transform: translate(-50%, -50%) scale(1.16);
+    box-shadow: 0 0 0 6px rgba(200, 169, 110, 0.35);
+  }
+  .villa-card {
+    background: var(--obsidian-2);
+    border: 1px solid var(--bronze-dim);
+    border-top: 2px solid var(--bronze);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .vc-pin-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .vc-pin-badge {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--bronze-bright);
+    line-height: 1;
+  }
+  .vc-cat-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze-bright);
+    border: 1px solid var(--bronze-dim);
+    padding: 5px 12px;
+  }
+  .vc-title {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .vc-desc {
+    font-size: 13px;
+    color: var(--ash);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .vc-spec-list {
+    border-top: 1px solid var(--line-dark);
+    margin-bottom: 22px;
+  }
+  .vc-spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 12.5px;
+  }
+  .vc-spec-row span { color: var(--ash); }
+  .vc-spec-row strong { color: var(--ivory); text-align: right; }
+  .vc-spec-row strong.price { color: var(--bronze-bright); font-size: 14px; }
+
+  .pin-selector-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+  .pin-chip {
+    background: var(--obsidian-3);
+    border: 1px solid var(--line-dark);
+    color: var(--ash);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pin-chip.active {
+    background: var(--bronze);
+    color: var(--obsidian);
+    border-color: var(--bronze);
+  }
+
+  /* ---------------- WARM ALABASTER PRECISION ESTIMATOR ---------------- */
+  .est-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .est-controls {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--obsidian);
+    padding: 32px;
+  }
+  .est-row { margin-bottom: 22px; }
+  .est-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .est-label span.val-tag {
+    color: #8A672A;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .est-btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .est-btn-group.three { grid-template-columns: repeat(3, 1fr); }
+  .est-opt {
+    background: var(--alabaster);
+    border: 1px solid var(--line-light);
+    padding: 11px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+  }
+  .est-opt small { display: block; font-size: 10px; font-weight: 500; color: var(--slate); margin-top: 2px; }
+  .est-opt:hover { border-color: var(--bronze); }
+  .est-opt.active {
+    background: var(--obsidian);
+    border-color: var(--obsidian);
+    color: var(--bronze-bright);
+  }
+  .est-opt.active small { color: var(--ash); }
+  .est-opt:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .range-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .slider {
+    width: 100%;
+    accent-color: #14171A;
+    height: 6px;
+    cursor: pointer;
+  }
+  .range-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .addon-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--alabaster);
+    border: 1px solid var(--line-light);
+    padding: 10px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .addon-check input { accent-color: var(--obsidian); width: 15px; height: 15px; }
+  .addon-check strong { color: #8A672A; font-size: 11.5px; white-space: nowrap; }
+
+  .est-summary {
+    background: var(--obsidian);
+    color: var(--ivory);
+    border: 1px solid var(--bronze);
+    padding: 32px;
+    position: sticky;
+    top: 96px;
+  }
+  .es-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .es-model {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+  .es-price-box {
+    border-top: 1px solid var(--bronze-dim);
+    border-bottom: 1px solid var(--bronze-dim);
+    padding: 18px 0;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .es-total {
+    font-family: var(--serif);
+    font-size: 50px;
+    font-weight: 600;
+    color: var(--bronze-bright);
+    line-height: 1;
+  }
+  .es-vat {
+    font-size: 11px;
+    color: var(--ash);
+    text-align: right;
+  }
+  .es-vat strong { display: block; color: var(--ivory); font-size: 12px; }
+  .es-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+    font-size: 12.5px;
+  }
+  .es-line {
+    display: flex;
+    justify-content: space-between;
+    color: var(--ash);
+    border-bottom: 1px dashed rgba(242, 239, 233, 0.12);
+    padding-bottom: 7px;
+  }
+  .es-line strong { color: var(--ivory); }
+  .es-alert {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-left: 3px solid var(--bronze);
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    display: none;
+  }
+  .es-alert.show { display: block; }
+  .es-note {
+    font-size: 11px;
+    color: var(--ash);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ---------------- CURATED FABRIC & AUTOMATION ATELIER (ALABASTER) ---------------- */
+  .atelier-divider {
+    margin: 70px 0 46px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(20, 23, 26, 0.25), transparent);
+  }
+  .fabric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 42px;
+  }
+  .fab-card {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--obsidian);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .fab-card.accent { border-top-color: var(--bronze); }
+  .fc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--slate);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .fc-tag {
+    background: var(--obsidian);
+    color: var(--bronze-bright);
+    padding: 3px 8px;
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+  .fab-card h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .fab-card p {
+    font-size: 12px;
+    color: var(--slate);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .code-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+  }
+  .code-list span {
+    background: var(--alabaster);
+    border: 1px solid var(--line-light);
+    padding: 3px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .auto-band {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+  }
+  .auto-card {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-top: 3px solid var(--obsidian);
+    padding: 24px;
+  }
+  .auto-card h4 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .auto-sub {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8A672A;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .clean-table th {
+    background: var(--obsidian);
+    color: var(--bronze-bright);
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .clean-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line-light);
+    color: var(--ink);
+  }
+  .clean-table .tr { text-align: right; white-space: nowrap; font-weight: 700; }
+  .clean-table .tr.incl { color: #245B3E; }
+  .clean-table .tr.disc { color: var(--warn-ink); }
+
+  /* ---------------- OBSIDIAN CORPORATE HERITAGE & EXPORT ---------------- */
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .sector-card {
+    background: var(--obsidian-2);
+    border: 1px solid var(--line-dark);
+    border-top: 2px solid var(--bronze);
+    padding: 22px 18px;
+  }
+  .sc-num {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--bronze-bright);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .sc-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+  }
+
+  .heritage-split {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    margin-bottom: 34px;
+  }
+  .story-box {
+    background: var(--obsidian-2);
+    border: 1px solid var(--line-dark);
+    border-left: 2px solid var(--bronze);
+    padding: 28px;
+  }
+  .story-box p {
+    font-size: 14px;
+    color: rgba(242, 239, 233, 0.9);
+    line-height: 1.72;
+    margin-bottom: 16px;
+  }
+  .mv-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mv-box {
+    background: var(--obsidian-3);
+    border: 1px solid var(--line-dark);
+    padding: 16px;
+  }
+  .mv-box h5 {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .mv-box p { font-size: 12px; color: var(--ash); margin: 0; line-height: 1.55; }
+
+  .typology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .typ-card {
+    background: var(--obsidian-2);
+    border: 1px solid var(--line-dark);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .typ-cat {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .typ-card h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+  .typ-loc { font-size: 12px; color: var(--ash); }
+
+  /* Factory Banner — Caption Cleanly Below Photo */
+  .factory-frame {
+    border: 1px solid var(--bronze-dim);
+    background: var(--obsidian-2);
+    overflow: hidden;
+    margin-bottom: 34px;
+  }
+  .factory-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .factory-bar {
+    background: var(--obsidian-2);
+    border-top: 2px solid var(--bronze);
+    padding: 15px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  .factory-bar strong { color: var(--bronze-bright); }
+  .factory-bar span { color: var(--ash); }
+
+  /* Warm Alabaster Export Crating Plate inside Obsidian Section */
+  .export-plate {
+    background: var(--alabaster);
+    color: var(--ink);
+    border: 1px solid var(--bronze);
+    padding: 28px 32px;
+  }
+  .ep-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .ep-top h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ep-top p { font-size: 12.5px; color: var(--slate); max-width: 560px; }
+  .ep-seal {
+    background: var(--obsidian);
+    color: var(--bronze-bright);
+    border: 1px solid var(--bronze);
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .pack-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .pack-wrap img { width: 100%; height: auto; }
+  .pack-caps {
+    display: grid;
+    grid-template-columns: 53.3% 15.8% 14.9% 16.0%;
+    text-align: center;
+    border-top: 1px solid var(--line-light);
+    padding-top: 10px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .pack-caps em { display: block; font-size: 10.5px; font-weight: 500; color: var(--slate); }
+
+  /* ---------------- B2B CONCIERGE FORM ---------------- */
+  .concierge-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .dealer-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .perk-item {
+    background: var(--obsidian-2);
+    border: 1px solid var(--line-dark);
+    border-left: 2px solid var(--bronze);
+    padding: 18px 20px;
+  }
+  .perk-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bronze-bright);
+    margin-bottom: 4px;
+  }
+  .perk-item p { font-size: 12.5px; color: var(--ash); line-height: 1.55; }
+
+  .direct-channels {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .form-card {
+    background: var(--obsidian-2);
+    border: 1px solid var(--bronze-dim);
+    border-top: 2px solid var(--bronze);
+    padding: 32px;
+  }
+  .form-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .ftab {
+    background: var(--obsidian);
+    border: 1px solid var(--line-dark);
+    color: var(--ash);
+    padding: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ftab.active {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: var(--obsidian);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bronze-bright);
+  }
+  .field input, .field select, .field textarea {
+    background: var(--obsidian);
+    border: 1px solid rgba(242, 239, 233, 0.18);
+    color: #FFFFFF;
+    padding: 11px 13px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--bronze); }
+  .form-feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    display: none;
+  }
+  .form-feedback.ok {
+    display: block;
+    background: rgba(200, 169, 110, 0.14);
+    border: 1px solid var(--bronze);
+    color: var(--ivory);
+  }
+  .form-feedback.err {
+    display: block;
+    background: rgba(220, 68, 68, 0.14);
+    border: 1px solid #DC4444;
+    color: #FCA5A5;
+  }
+
+  /* ---------------- DOUBLE-FRAMED OBSIDIAN FOOTER ---------------- */
+  .site-footer {
+    background: #0A0C0E;
+    padding: 56px 24px 68px;
+    border-top: 1px solid var(--bronze-dim);
+  }
+  .footer-frame {
+    max-width: 1360px;
+    margin: 0 auto;
+    border: 1px solid rgba(200, 169, 110, 0.36);
+    padding: 8px;
+  }
+  .footer-frame-inner {
+    border: 1px solid rgba(200, 169, 110, 0.16);
+    padding: 40px 44px 28px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .ft-logo { height: 46px; margin-bottom: 14px; }
+  .ft-col h6 {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .ft-col p, .ft-col a {
+    font-size: 13px;
+    color: var(--ash);
+    line-height: 1.7;
+    display: block;
+  }
+  .ft-col a:hover { color: var(--bronze-bright); }
+  .footer-bot {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ash);
+  }
+
+  /* ---------------- FLOATING 4 KONSEPT HUB PILL ---------------- */
+  .hub-pill {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 90;
+    background: rgba(14, 16, 18, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--bronze);
+    color: var(--bronze-bright);
+    padding: 9px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s;
+  }
+  .hub-pill:hover {
+    background: var(--bronze);
+    color: var(--obsidian);
+  }
+
+  /* ---------------- RESPONSIVE (MOBILE 390px + TABLET) ---------------- */
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+    .system-tabs { grid-template-columns: repeat(4, 1fr); }
+    .lookbook-stage, .villa-grid, .est-grid, .auto-band, .heritage-split, .concierge-grid { grid-template-columns: 1fr; }
+    .fabric-grid { grid-template-columns: repeat(2, 1fr); }
+    .sector-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .est-summary { position: static; }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 18px; }
+    .nav-inner { padding: 0 16px; height: 64px; }
+    .brand-meta, .nav-actions .btn-outline-bronze { display: none; }
+    .brand-link img { height: 32px; }
+    .hero { padding: 80px 12px 28px; min-height: auto; }
+    .hero-frame { padding: 6px; }
+    .hero-frame-inner { padding: 24px 16px 20px; }
+    .hero-slogan { font-size: 17px; }
+    .hero-visual { aspect-ratio: 16 / 10; }
+    .hero-ribbon { grid-template-columns: 1fr 1fr; }
+    .ribbon-item { padding: 12px 10px; flex-direction: column; align-items: flex-start; gap: 4px; border-bottom: 1px solid var(--line-dark); }
+    .ri-lbl { text-align: left; font-size: 10px; }
+    .sec-dark, .sec-alabaster { padding: 56px 0; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 26px; }
+    .system-tabs { grid-template-columns: repeat(2, 1fr); }
+    .lookbook-cinema { min-height: 360px; }
+    .lc-body { padding: 20px 18px; }
+    .lookbook-spec-bar { grid-template-columns: 1fr 1fr; }
+    .lsb-cell { border-bottom: 1px solid var(--line-dark); padding: 12px 14px; }
+    .villa-blueprint { min-height: 250px; padding: 10px; }
+    .hotspot { width: 26px; height: 26px; font-size: 11px; }
+    .est-controls, .est-summary, .form-card { padding: 20px 16px; }
+    .est-btn-group, .est-btn-group.three, .range-pair, .addons-grid, .fabric-grid, .typology-grid, .mv-stack, .form-grid, .footer-top { grid-template-columns: 1fr; }
+    .sector-grid { grid-template-columns: repeat(2, 1fr); }
+    .export-plate { padding: 18px 14px; }
+    .pack-caps { font-size: 9px; }
+    .pack-caps em { font-size: 8.5px; }
+    .footer-frame-inner { padding: 24px 18px 20px; }
+    .hub-pill { left: 12px; bottom: 12px; padding: 8px 12px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="#hero" class="brand-link">
+      <img src="../assets/logo_bayedi_white.png" alt="BAYEDİ Blinds & Shades" />
+      <div class="brand-meta">
+        MILANO OBSIDIAN
+        <span data-i18n="nav_sub">ARCHITECTURAL EDITION · 2027</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#systems" data-i18n="nav_systems">Koleksiyon</a></li>
+      <li><a href="#villa-map" data-i18n="nav_map">Mimari Harita</a></li>
+      <li><a href="#estimator" data-i18n="nav_est">2027 Hesaplayıcı</a></li>
+      <li><a href="#atelier" data-i18n="nav_atelier">Kumaş &amp; Otomasyon</a></li>
+      <li><a href="#heritage" data-i18n="nav_corp">Kurumsal</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="#concierge" class="btn-outline-bronze" data-i18n="nav_cta">Bayi / Teklif</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#systems" data-i18n="nav_systems">Koleksiyon</a>
+    <a href="#villa-map" data-i18n="nav_map">Mimari Harita</a>
+    <a href="#estimator" data-i18n="nav_est">2027 Hesaplayıcı</a>
+    <a href="#atelier" data-i18n="nav_atelier">Kumaş &amp; Otomasyon</a>
+    <a href="#heritage" data-i18n="nav_corp">Kurumsal</a>
+    <a href="#concierge" data-i18n="nav_cta">Bayi / Teklif</a>
+  </div>
+</header>
+
+<!-- ==================== HERO: CINEMATIC OBSIDIAN SPOTLIGHT ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-frame">
+    <div class="hero-frame-inner">
+      <div class="hero-kicker" data-i18n="hero_kicker">COLLECTION 2027 · AVRUPA STANDARTLARINDA GÖLGELENDİRME</div>
+      <h1 class="hero-title" data-i18n="hero_title">Işık, Mimari <em>ve</em> Sessiz Lüks</h1>
+      <div class="diamond-rule"><span class="line"></span><span class="dia"></span><span class="line"></span></div>
+      <p class="hero-slogan" data-i18n="hero_slogan">“Nerede bir ışık varsa, orada Bayedi gölge sistemleri vardır.”</p>
+      <p class="hero-sub" data-i18n="hero_sub">35 yılı aşkın üretim mühendisliğiyle dikey ve tavan zip perde sistemleri, motorlu pergola ve tam kasetli mimari tenteler — İstanbul Ataşehir 3.000 m² AR-GE tesisinden Avrupa’ya.</p>
+
+      <div class="hero-ctas">
+        <a href="#estimator" class="btn-solid-bronze" data-i18n="hero_cta_1">2027 EUR Fiyat Hesaplayıcı</a>
+        <a href="../katalog-2027/Bayedi-2027-Katalog-Milano-Obsidian.pdf" target="_blank" class="btn-outline-bronze" data-i18n="hero_cta_2">Milano Obsidian Katalog PDF (24s)</a>
+      </div>
+
+      <div class="hero-visual">
+        <img src="../assets/hero_cover_villa.png" alt="Bayedi Mimari Gölgelendirme Villa" />
+      </div>
+
+      <div class="hero-ribbon">
+        <div class="ribbon-item">
+          <span class="ri-val num">35+</span>
+          <span class="ri-lbl" data-i18n="kpi_years">Yıllık Tecrübe</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ri-val num">3.000 m²</span>
+          <span class="ri-lbl" data-i18n="kpi_area">Üretim &amp; AR-GE</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ri-val num">6.245+</span>
+          <span class="ri-lbl" data-i18n="kpi_proj">Tamamlanan Proje</span>
+        </div>
+        <div class="ribbon-item">
+          <span class="ri-val" data-i18n="kpi_war_v">2 Yıl</span>
+          <span class="ri-lbl" data-i18n="kpi_war">Üretici Garantisi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DARK GALLERY SYSTEM LOOKBOOK ==================== -->
+<section class="sec-dark" id="systems">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="sys_eyebrow">01 · MİMARİ KOLEKSİYON / 7 SİSTEM AİLESİ</div>
+        <h2 class="sec-title" data-i18n="sys_title">Dikey, Tavan <em>&amp;</em> Pergola Galerisi</h2>
+      </div>
+      <p class="sec-desc" data-i18n="sys_desc">%100 korozyona dayanıklı ekstrüzyon alüminyum profiller, rüzgar kilitli fermuar kılavuzları ve Avrupa otomasyon mühendisliğiyle her cephe için kusursuz mimari oran.</p>
+    </div>
+
+    <div class="system-tabs" id="systemTabs" role="tablist"></div>
+
+    <div class="lookbook-stage">
+      <div class="lookbook-cinema">
+        <img class="lc-photo" id="lbPhoto" src="../assets/photo_byd_micro_100.jpg" alt="BYD MICRO 100" />
+        <div class="lc-scrim"></div>
+        <div class="lc-top-bar">
+          <span class="lc-badge" id="lbBadge">DİKEY ZİP PERDE</span>
+        </div>
+        <div class="lc-body">
+          <div class="lc-sub" id="lbSub"></div>
+          <h3 class="lc-title" id="lbTitle">BYD MICRO 100</h3>
+          <p class="lc-desc" id="lbDesc"></p>
+        </div>
+      </div>
+
+      <div class="specimen-panel">
+        <div class="sp-top">
+          <span class="sp-label" data-i18n="sp_title">ALABASTER 3D TEKNİK PLAKA</span>
+          <div class="sp-switches" id="spSwitches">
+            <button class="sp-sw active" data-view="3d" data-i18n="sp_3d">3D İzometrik</button>
+            <button class="sp-sw" data-view="exploded" data-i18n="sp_exp">Patlatılmış</button>
+          </div>
+        </div>
+        <div class="sp-plate" id="spPlate">
+          <span class="sp-plate-tag" id="spTag">3D İZOMETRİK / CAD</span>
+          <img id="spImg" src="../assets/render_byd_vertical_3d.png" alt="3D Teknik Çizim" />
+        </div>
+        <div class="sp-actions">
+          <button class="btn-solid-bronze" id="lbEstimateBtn" data-i18n="lb_est_btn">2027 Fiyat Hesapla</button>
+          <button class="btn-outline-bronze" id="lbQuoteBtn" data-i18n="lb_quote_btn">Teklif İste</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lookbook-spec-bar" id="lbSpecBar"></div>
+  </div>
+</section>
+
+<!-- ==================== INTERACTIVE VILLA ARCHITECTURAL MAP ==================== -->
+<section class="sec-dark" id="villa-map" style="background:#121519;">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="map_eyebrow">02 · İNTERAKTİF MİMARİ UYGULAMA HARİTASI</div>
+        <h2 class="sec-title" data-i18n="map_title">Tek Villa, <em>Yedi</em> Mühendislik Çözümü</h2>
+      </div>
+      <p class="sec-desc" data-i18n="map_desc">Konut ve ticari yapılarda cephe, cam tavan, kış bahçesi ve teras açıklıklarına göre doğru Bayedi sistemini harita üzerindeki noktalara tıklayarak keşfedin.</p>
+    </div>
+
+    <div class="villa-grid">
+      <div class="villa-blueprint">
+        <img src="../assets/villa_systems_overview.png" alt="Bayedi Villa Uygulama Haritası" />
+        <button class="hotspot" data-pin="01" style="left:36%; top:33%;">01</button>
+        <button class="hotspot active" data-pin="02" style="left:58%; top:29%;">02</button>
+        <button class="hotspot" data-pin="03" style="left:75%; top:35%;">03</button>
+        <button class="hotspot" data-pin="04" style="left:21%; top:46%;">04</button>
+        <button class="hotspot" data-pin="05" style="left:36%; top:52%;">05</button>
+        <button class="hotspot" data-pin="06" style="left:62%; top:65%;">06</button>
+        <button class="hotspot" data-pin="07" style="left:79%; top:52%;">07</button>
+      </div>
+
+      <div class="villa-card">
+        <div>
+          <div class="vc-pin-row">
+            <span class="vc-pin-badge" id="vcPinNum">02</span>
+            <span class="vc-cat-pill" id="vcCat">DİKEY ZİP PERDE</span>
+          </div>
+          <h3 class="vc-title" id="vcTitle">BYD MICRO 100 / MACRO 125</h3>
+          <p class="vc-desc" id="vcDesc"></p>
+          <div class="vc-spec-list" id="vcSpecs"></div>
+        </div>
+        <div>
+          <button class="btn-solid-bronze" style="width:100%;" id="vcActionBtn" data-i18n="vc_btn">Galeride &amp; Hesaplayıcıda İncele</button>
+          <div class="pin-selector-strip" id="pinStrip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WARM ALABASTER PRECISION ATELIER (ESTIMATOR + FABRICS + AUTOMATION) ==================== -->
+<section class="sec-alabaster" id="estimator">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="est_eyebrow">03 · 2027 AVRUPA FİYAT HESAPLAYICI (EUR · KDV HARİÇ)</div>
+        <h2 class="sec-title" data-i18n="est_title">Hassas Mühendislik <em>&amp;</em> Canlı Maliyet</h2>
+      </div>
+      <p class="sec-desc" data-i18n="est_desc">2027 resmi bitmiş ürün fiyat matrisleriyle anlık hesaplama. Tüm liste fiyatlarına Somfy / Somfy IO / Becker / Nice alıcılı tüp motor dahildir.</p>
+    </div>
+
+    <div class="est-grid">
+      <div class="est-controls">
+        <div class="est-row">
+          <div class="est-label"><span data-i18n="est_sys_lbl">1. Sistem Seçimi</span></div>
+          <div class="est-btn-group" id="estSystemBtns">
+            <button class="est-opt active" data-sys="byd_micro_100">BYD MICRO 100<small>100 mm Kasa · Max 6×4 m · 20 Nm</small></button>
+            <button class="est-opt" data-sys="byd_macro_125">BYD MACRO 125<small>125 mm Kasa · Max 7×6 m · 20 Nm</small></button>
+            <button class="est-opt" data-sys="sky_luna_1500">SKY LUNA 1500<small>Paslanmaz Yaylı Tavan · 40 Nm</small></button>
+            <button class="est-opt" data-sys="sky_nova_1600">SKY NOVA 1600<small>Çift Gaz Amortisörlü Tavan · 40 Nm</small></button>
+          </div>
+        </div>
+
+        <div class="est-row">
+          <div class="est-label"><span data-i18n="est_fab_lbl">2. Teknik Kumaş Serisi</span></div>
+          <div class="est-btn-group three" id="estFabricBtns">
+            <button class="est-opt active" data-fab="helio">HELIO (Copaco)<small>Belçika Screen · 250 mm adım</small></button>
+            <button class="est-opt" data-fab="sf">SERGE FERRARI<small>Soltis Précontraint®</small></button>
+            <button class="est-opt" data-fab="transparan" id="fabTranspBtn" disabled>TRANSPARAN PVC<small>Sadece Macro 125 · 500 mm</small></button>
+          </div>
+        </div>
+
+        <div class="est-row">
+          <div class="range-pair">
+            <div>
+              <div class="est-label">
+                <span data-i18n="est_w_lbl">Genişlik (W)</span>
+                <span class="val-tag num" id="wValTag">3.000 mm · 9.84 ft</span>
+              </div>
+              <input type="range" class="slider" id="widthRange" min="1000" max="6000" step="500" value="3000" />
+              <div class="range-bounds"><span>1.000 mm</span><span id="wMaxBound">6.000 mm</span></div>
+            </div>
+            <div>
+              <div class="est-label">
+                <span id="hAxisLbl" data-i18n="est_h_lbl">Yükseklik (H)</span>
+                <span class="val-tag num" id="hValTag">2.500 mm · 8.20 ft</span>
+              </div>
+              <input type="range" class="slider" id="heightRange" min="1000" max="4000" step="500" value="2500" />
+              <div class="range-bounds"><span>1.000 mm</span><span id="hMaxBound">4.000 mm</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-row">
+          <div class="est-label"><span data-i18n="est_mot_lbl">3. Motor Tercihi (Liste Fiyatına Dahil / Fark)</span></div>
+          <div class="est-btn-group three" id="estMotorBtns">
+            <button class="est-opt active" data-mot="0" data-mot-name="Somfy / IO / Becker / Nice">Somfy · Becker · Nice<small>Dahil / Incl. (0 €)</small></button>
+            <button class="est-opt" data-mot="-40" data-mot-name="Mosel SEL Serisi">Mosel SEL<small>Fiyat Farkı (−40 €)</small></button>
+            <button class="est-opt" data-mot="-50" data-mot-name="Motorsuz">Motorsuz<small>Müşteri Motoru (−50 €)</small></button>
+          </div>
+        </div>
+
+        <div class="est-row" style="margin-bottom:0;">
+          <div class="est-label"><span data-i18n="est_opt_lbl">4. Opsiyon &amp; Aksesuarlar</span></div>
+          <div class="addons-grid">
+            <label class="addon-check"><span><input type="checkbox" id="optWind" /> <span data-i18n="opt_wind">Somfy Eolis Rüzgar Sensörü</span></span><strong>+146 €</strong></label>
+            <label class="addon-check"><span><input type="checkbox" id="optRemote" /> <span data-i18n="opt_rem">Somfy Tek Kanal Kumanda</span></span><strong>+40 €</strong></label>
+            <label class="addon-check" id="wrapPost" style="display:none;"><span><input type="checkbox" id="optPost" /> <span data-i18n="opt_post">Pergola Dikme (2×300)</span></span><strong>+190 €</strong></label>
+            <label class="addon-check" id="wrapLed" style="display:none;"><span><input type="checkbox" id="optLed" /> <span data-i18n="opt_led">Entegre LED Aydınlatma</span></span><strong>+340 €</strong></label>
+            <label class="addon-check"><span><input type="checkbox" id="optRal" /> <span data-i18n="opt_ral">Özel RAL QUALICOAT Boya</span></span><strong>+2,00 €/kg</strong></label>
+            <label class="addon-check"><span><input type="checkbox" id="optLogo" /> <span data-i18n="opt_logo">Kurumsal Logo Baskı</span></span><strong>+49 €</strong></label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="est-summary">
+        <div class="es-kicker" data-i18n="es_kicker">2027 LİSTE FİYATI ÖZETİ</div>
+        <div class="es-model" id="esModel">BYD MICRO 100 — HELIO</div>
+
+        <div class="es-price-box">
+          <div class="es-total num" id="esTotal">847 €</div>
+          <div class="es-vat">
+            <strong>EUR (€)</strong>
+            <span data-i18n="es_vat">KDV (%20) Hariç · EXW İstanbul</span>
+          </div>
+        </div>
+
+        <div class="es-alert" id="esAlert"></div>
+
+        <div class="es-breakdown" id="esBreakdown"></div>
+
+        <button class="btn-solid-bronze" style="width:100%;" id="esApplyQuote" data-i18n="es_btn">Bu Konfigürasyonla Teklif Al →</button>
+        <p class="es-note" data-i18n="es_note">* Katalog ara ölçüleri Helio/Serge Ferrari’de bir üst 250 mm, Transparan PVC’de bir üst 500 mm basamağına yuvarlanır. 5 m üzeri açıklıklarda Ø100 mm boru farkı (+10 €/m) otomatik eklenir.</p>
+      </aside>
+    </div>
+
+    <!-- CURATED FABRIC & AUTOMATION ATELIER -->
+    <div class="atelier-divider" id="atelier"></div>
+
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="at_eyebrow">04 · TEKNİK KUMAŞ KOLEKSİYONU &amp; AVRUPA OTOMASYON</div>
+        <h2 class="sec-title" data-i18n="at_title">Kumaş <em>&amp;</em> Motor Atölyesi</h2>
+      </div>
+      <p class="sec-desc" data-i18n="at_desc">Belçika Copaco Helio, Fransız Serge Ferrari Soltis (Précontraint®), Blackout ve optik sınıf Transparan PVC — stoktan kesintisiz üretim gücü.</p>
+    </div>
+
+    <div class="fabric-grid">
+      <article class="fab-card">
+        <div class="fc-head"><span>Belçika / Belgium</span><span class="fc-tag">15 STOK KODU</span></div>
+        <h3>COPACO — HELIO</h3>
+        <p data-i18n="fab_helio_d">Yüksek UV dayanımlı, nefes alan fiberglas dış cephe screen kumaşı. Doğal ışık kontrolü ve termal konfor.</p>
+        <div class="code-list">
+          <span>008-002</span><span>02-02</span><span>030-030</span><span>032-032</span><span>033-033</span><span>047-047</span><span>108-108</span><span>108-112</span><span>108-118</span><span>113-113</span><span>117-117</span><span>118-118</span><span>60207</span><span>B118-118</span><span>B108-108</span>
+        </div>
+      </article>
+
+      <article class="fab-card accent">
+        <div class="fc-head"><span>Fransa / France</span><span class="fc-tag">PRÉCONTRAINT®</span></div>
+        <h3>SERGE FERRARI — SOLTIS</h3>
+        <p data-i18n="fab_sf_d">Patentli Précontraint® teknolojisi ile sıfır esneme, üstün güneş ısısı kalkanı ve uzun ömürlü dış mekan performansı.</p>
+        <div class="code-list">
+          <span>Soltis 86 (7)</span><span>86-2043</span><span>86-2047</span><span>86-51176</span>
+          <span>Soltis 92 (9)</span><span>92-2044</span><span>92-2171</span><span>92-50265</span>
+          <span>Soltis 96 (4)</span><span>W96 (4)</span><span>W96-2047</span><span>W96-8102</span>
+        </div>
+      </article>
+
+      <article class="fab-card">
+        <div class="fc-head"><span>100% Opaque</span><span class="fc-tag">LIGHT BLOCK</span></div>
+        <h3>BLACKOUT SERİSİ</h3>
+        <p data-i18n="fab_bo_d">Işık geçirmez tam karartma kumaş serisi; yatak odaları, oteller ve sunum mekanları için idealdir. (SKY tavan serilerinde tavsiye edilmez.)</p>
+        <div class="code-list">
+          <span>11002</span><span>12017</span><span>13006</span><span>13011</span><span>17001</span>
+        </div>
+      </article>
+
+      <article class="fab-card">
+        <div class="fc-head"><span>BYD MACRO 125</span><span class="fc-tag">CRYSTAL CLEAR</span></div>
+        <h3>TRANSPARAN PVC</h3>
+        <p data-i18n="fab_pvc_d">Kafe, restoran ve kış bahçelerinde manzarayı kesmeden rüzgar ve yağmur koruması sağlayan kristal şeffaf PVC.</p>
+        <div class="code-list">
+          <span>BYD MACRO 125</span><span>Max 7.000 × 6.000 mm</span><span>500 mm Adım</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="auto-band">
+      <div class="auto-card">
+        <h4 data-i18n="auto_mot_h">Avrupa Motor Seçenekleri</h4>
+        <div class="auto-sub" data-i18n="auto_mot_sub">DİKEY 20 Nm · TAVAN 40 Nm ALICILI TÜP MOTOR</div>
+        <table class="clean-table">
+          <thead><tr><th data-i18n="th_brand">Marka</th><th data-i18n="th_series">Seri / Özellik</th><th class="tr" data-i18n="th_diff">Fark</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Somfy</strong></td><td>RTS / Boost35 / Simu (20–40 Nm)</td><td class="tr incl">Dahil (0 €)</td></tr>
+            <tr><td><strong>Somfy IO</strong></td><td>IO-Homecontrol® Smart (20–40 Nm)</td><td class="tr incl">Dahil (0 €)</td></tr>
+            <tr><td><strong>Becker</strong></td><td>Alman Mühendisliği (20–40 Nm)</td><td class="tr incl">Dahil (0 €)</td></tr>
+            <tr><td><strong>Nice</strong></td><td>İtalyan Otomasyon (20–40 Nm)</td><td class="tr incl">Dahil (0 €)</td></tr>
+            <tr><td><strong>Mosel</strong></td><td>SEL Serisi (20 / 30 / 40 Nm)</td><td class="tr disc">−40 €</td></tr>
+            <tr><td><strong>Motorsuz</strong></td><td>Müşteri Motoru / Without Motor</td><td class="tr disc">−50 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="auto-card">
+        <h4 data-i18n="auto_rem_h">Kumanda, Solar &amp; Sensörler</h4>
+        <div class="auto-sub">EUR (€) · KDV HARİÇ / EXCL. VAT</div>
+        <table class="clean-table">
+          <thead><tr><th data-i18n="th_opt">Aksesuar / Kumanda</th><th data-i18n="th_ch">Kapsam</th><th class="tr" data-i18n="th_price">Fiyat</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Somfy / Somfy IO Kumanda</strong></td><td>1 / 3+1 / 15+1 Kanal</td><td class="tr num">40 / 71 / 196 €</td></tr>
+            <tr><td><strong>Becker Kumanda</strong></td><td>1 / 4+1 / 9+1 Kanal</td><td class="tr num">40 / 71 / 127 €</td></tr>
+            <tr><td><strong>Nice Kumanda</strong></td><td>1 / 5+1 / 17+1 Kanal</td><td class="tr num">44 / 55 / 68 €</td></tr>
+            <tr><td><strong>Mosel Kumanda</strong></td><td>1 / 4+1 / 8+1 / 15+1 Kanal</td><td class="tr num">17 / 27 / 30 / 33 €</td></tr>
+            <tr><td><strong>Somfy Eolis Rüzgar Sensörü</strong></td><td>Otomatik Rüzgar Koruması</td><td class="tr num">146 €</td></tr>
+            <tr><td><strong>Mosel Solar / Nice Solar Kit</strong></td><td>Güneş Panelli Kablosuz Kit</td><td class="tr num">106 € / 255 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OBSIDIAN CORPORATE HERITAGE & EXPORT ==================== -->
+<section class="sec-dark" id="heritage">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="her_eyebrow">05 · KURUMSAL MİRAS, ÜRETİM &amp; İHRACAT LOJİSTİĞİ</div>
+        <h2 class="sec-title" data-i18n="her_title">35 Yıllık <em>Mühendislik</em> Güveni</h2>
+      </div>
+      <p class="sec-desc" data-i18n="her_desc">Türkiye’nin 81 ilindeki yetkili bayilerimizden Avrupa Birliği, Balkanlar ve MENA bölgesindeki prestijli mimari projelere kesintisiz üretim ve ISPM-15 ihracat güvencesi.</p>
+    </div>
+
+    <div class="sector-grid">
+      <div class="sector-card"><div class="sc-num num">4.321</div><div class="sc-lbl" data-i18n="sec_1">Kış Bahçesi</div></div>
+      <div class="sector-card"><div class="sc-num num">932</div><div class="sc-lbl" data-i18n="sec_2">Konutlar &amp; Villalar</div></div>
+      <div class="sector-card"><div class="sc-num num">346</div><div class="sc-lbl" data-i18n="sec_3">Kurumsal Ofisler</div></div>
+      <div class="sector-card"><div class="sc-num num">325</div><div class="sc-lbl" data-i18n="sec_4">Mağaza &amp; AVM</div></div>
+      <div class="sector-card"><div class="sc-num num">321</div><div class="sc-lbl" data-i18n="sec_5">Otel &amp; Tatil Köyleri</div></div>
+    </div>
+
+    <div class="heritage-split">
+      <div class="story-box">
+        <p data-i18n="her_story"><strong>Bayedi Gölgelendirme Sistemleri A.Ş.</strong> olarak, 35 yılı aşkın üretim tecrübemizle dış mekan gölgelendirme ve mimari zip perde sistemlerinde hem Türkiye’de hem de uluslararası pazarlarda güçlü bir çözüm ortağıyız. 3.000 m² modern üretim ve AR-GE tesisimiz ile 50’yi aşkın deneyimli mühendis ve üretim kadromuzla, perakende ve toptan bayilerimiz aracılığıyla dünya genelinde projelere hayat veriyoruz.</p>
+        <div class="mv-stack">
+          <div class="mv-box">
+            <h5 data-i18n="her_m_h">Misyonumuz</h5>
+            <p data-i18n="her_m_d">Güçlü stok kapasitesi, optimum mühendislik değeri ve hızlı sevkiyatla kesintisiz hizmet sunarak AR-GE yatırımlarıyla kalite standartlarını yukarı taşımak.</p>
+          </div>
+          <div class="mv-box">
+            <h5 data-i18n="her_v_h">Vizyonumuz</h5>
+            <p data-i18n="her_v_d">Üretim teknolojilerine sürekli yatırım yaparak mimari gölgelendirme alanında ulusal ve küresel ölçekte ilk tercih edilen referans marka olmak.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typology-grid">
+        <div class="typ-card"><div class="typ-cat">Konut / Residential</div><h4>Antalya Villa &amp; Konut Projesi</h4><div class="typ-loc">Antalya, Türkiye · BYD Micro 100 &amp; Sky Nova 1600</div></div>
+        <div class="typ-card"><div class="typ-cat">Ofis / Commercial</div><h4>Maslak Kurumsal Ofis Cephe</h4><div class="typ-loc">Maslak, İstanbul · BYD Macro 125 Serge Ferrari</div></div>
+        <div class="typ-card"><div class="typ-cat">Kış Bahçesi / Conservatory</div><h4>Dört Mevsim Kış Bahçesi</h4><div class="typ-loc">İstanbul, Türkiye · Sky Luna 1500 &amp; Transparan PVC</div></div>
+        <div class="typ-card"><div class="typ-cat">Mağaza / Retail</div><h4>Cadde Mağaza &amp; Showroom</h4><div class="typ-loc">İstanbul, Türkiye · Sky Velar 1700 &amp; Neva Awning</div></div>
+      </div>
+    </div>
+
+    <!-- Factory Photo — Solid Obsidian Caption Cleanly Below Photo -->
+    <div class="factory-frame">
+      <img src="../assets/bayedi_factory.jpg" alt="Bayedi A.Ş. Genel Merkez, Üretim ve AR-GE Tesisi — Ataşehir İstanbul" />
+      <div class="factory-bar">
+        <div><strong>BAYEDİ A.Ş.</strong> — <span data-i18n="fac_cap_l">Genel Merkez, 3.000 m² Üretim &amp; AR-GE Tesisleri · Ataşehir / İstanbul</span></div>
+        <span data-i18n="fac_cap_r">EXW İstanbul · QUALICOAT · 2 Yıl Üretici Garantisi</span>
+      </div>
+    </div>
+
+    <!-- Export Crating on Warm Alabaster Plate -->
+    <div class="export-plate">
+      <div class="ep-top">
+        <div>
+          <h3 data-i18n="exp_h">İhracat Paketleme &amp; ISPM-15 Sandıklama</h3>
+          <p data-i18n="exp_p">Özel kesim yüksek yoğunluklu EPS köpük tamponlu kraft koli ve uluslararası sevkiyatlar için ISPM-15 sertifikalı tam kapalı sandık, yarı kapalı kafes veya açık palet seçenekleri.</p>
+        </div>
+        <div class="ep-seal" data-i18n="exp_seal">ISPM-15 · 2 YIL GARANTİ</div>
+      </div>
+      <div class="pack-wrap">
+        <img src="../assets/packaging_crates.png" alt="Bayedi İhracat Paketleme ve Ahşap Sandıklama" />
+        <div class="pack-caps">
+          <span>EPS Köpük &amp; Kraft Koli<em>Foam Buffer &amp; Carton</em></span>
+          <span>Tam Kapalı Sandık<em>Enclosed Crate</em></span>
+          <span>Yarı Kapalı Kafes<em>Slatted Crate</em></span>
+          <span>Açık Palet<em>Open Frame</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== B2B CONCIERGE (BAYİLİK & MİMARİ TEKLİF) ==================== -->
+<section class="sec-dark" id="concierge" style="background:#121519;">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-i18n="con_eyebrow">06 · B2B BAYİLİK &amp; MİMARİ PROJE CONCIERGE</div>
+        <h2 class="sec-title" data-i18n="con_title">Güçlü Üretici ile <em>Büyüyün</em></h2>
+      </div>
+      <p class="sec-desc" data-i18n="con_desc">Yetkili bayilik başvurusu veya mimari proje teklifiniz için doğrudan Ataşehir mühendislik ekibimizle iletişime geçin.</p>
+    </div>
+
+    <div class="concierge-grid">
+      <div>
+        <div class="dealer-perks">
+          <div class="perk-item">
+            <h4 data-i18n="p1_h">Bayilere Özel Yüksek Kâr Marjı</h4>
+            <p data-i18n="p1_d">Üreticiden doğrudan bitmiş ürün ve profil/aksesuar tedariki ile rekabetçi Avrupa fiyatlandırması.</p>
+          </div>
+          <div class="perk-item">
+            <h4 data-i18n="p2_h">44 Stok Kumaş &amp; Hızlı Sevkiyat</h4>
+            <p data-i18n="p2_d">Copaco Helio, Serge Ferrari Soltis, Blackout ve 4 motor markasıyla stoktan kesintisiz teslimat.</p>
+          </div>
+          <div class="perk-item">
+            <h4 data-i18n="p3_h">Mühendislik, 3D Detay &amp; Eğitim Desteği</h4>
+            <p data-i18n="p3_d">Montaj eğitimleri, statik ölçü danışmanlığı, 2 yıl üretici garantisi ve onaylı revizelerde 2 hafta fabrika teslim.</p>
+          </div>
+        </div>
+
+        <div class="direct-channels">
+          <a href="https://wa.me/905521960346" target="_blank" class="btn-solid-bronze">WhatsApp: +90 (552) 196 03 46</a>
+          <a href="tel:+902164751515" class="btn-outline-bronze">Tel: +90 (216) 475 15 15</a>
+          <a href="../katalog-2027/Bayedi-2027-Katalog-Milano-Obsidian.pdf" target="_blank" class="btn-outline-bronze" data-i18n="dl_pdf">2027 Milano Obsidian PDF</a>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-tabs">
+          <button class="ftab active" data-mode="quote" data-i18n="ft_quote">Mimari Proje Teklifi</button>
+          <button class="ftab" data-mode="dealer" data-i18n="ft_dealer">Bayilik Başvurusu</button>
+        </div>
+
+        <form id="conciergeForm" novalidate>
+          <input type="hidden" id="formMode" value="quote" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName" data-i18n="lbl_name">Ad Soyad *</label>
+              <input id="fName" type="text" required placeholder="Örn. Emre Yılmaz" />
+            </div>
+            <div class="field">
+              <label for="fCompany" data-i18n="lbl_company">Firma / Mimarlık Ofisi *</label>
+              <input id="fCompany" type="text" required placeholder="Örn. Atelier Yapı A.Ş." />
+            </div>
+            <div class="field">
+              <label for="fPhone" data-i18n="lbl_phone">Telefon / WhatsApp *</label>
+              <input id="fPhone" type="tel" required placeholder="+90 5XX XXX XX XX" />
+            </div>
+            <div class="field">
+              <label for="fEmail" data-i18n="lbl_email">E-Posta *</label>
+              <input id="fEmail" type="email" required placeholder="ad@firma.com" />
+            </div>
+            <div class="field full">
+              <label for="fSystem" data-i18n="lbl_sys">İlgilenilen Sistem / Profil</label>
+              <select id="fSystem">
+                <option value="BYD MICRO 100">BYD MICRO 100 (100 mm Dikey Zip)</option>
+                <option value="BYD MACRO 125">BYD MACRO 125 (125 mm Geniş Dikey Zip / PVC)</option>
+                <option value="SKY LUNA 1500">SKY LUNA 1500 (Yaylı Tavan Zip)</option>
+                <option value="SKY NOVA 1600">SKY NOVA 1600 (Amortisörlü Tavan Zip)</option>
+                <option value="SKY VELAR 1700 / WIO / NEVA">SKY VELAR 1700 · WIO · NEVA (Proje Bazlı)</option>
+                <option value="B2B Bayilik / Distribütörlük">B2B Yetkili Bayilik / Distribütörlük</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fNotes" data-i18n="lbl_notes">Proje Ölçüleri &amp; Notlar</label>
+              <textarea id="fNotes" rows="3" placeholder="Ölçü (W × H mm), adet, şehir veya özel RAL talebinizi yazabilirsiniz..."></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-solid-bronze" style="width:100%;" data-i18n="btn_submit">Talebi Gönder</button>
+            </div>
+          </div>
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DOUBLE-FRAMED OBSIDIAN FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="footer-frame">
+    <div class="footer-frame-inner">
+      <div class="footer-top">
+        <div class="ft-col">
+          <img class="ft-logo" src="../assets/logo_bayedi_white.png" alt="BAYEDİ" />
+          <p style="color:var(--ivory); font-weight:600;">Bayedi Gölgelendirme Sistemleri San. ve Tic. A.Ş.</p>
+          <p data-i18n="ft_desc">35+ yıllık mühendislik tecrübesiyle Avrupa standartlarında dış mekan gölgelendirme sistemleri.</p>
+        </div>
+        <div class="ft-col">
+          <h6 data-i18n="ft_hq">Genel Merkez &amp; Üretim</h6>
+          <p>Ferhatpaşa Mah. 35. Sk.<br/>No: 71/1, 34888<br/>Ataşehir / İstanbul — Türkiye</p>
+        </div>
+        <div class="ft-col">
+          <h6 data-i18n="ft_contact">İletişim</h6>
+          <a href="tel:+902164751515">Tel: +90 (216) 475 15 15</a>
+          <a href="https://wa.me/905521960346" target="_blank">GSM / WA: +90 (552) 196 03 46</a>
+          <a href="mailto:info@bayedi.com.tr">info@bayedi.com.tr</a>
+          <a href="https://www.bayedi.com.tr" target="_blank">www.bayedi.com.tr</a>
+        </div>
+        <div class="ft-col">
+          <h6 data-i18n="ft_hours_h">Çalışma Saatleri</h6>
+          <p data-i18n="ft_hours_v">Pzt – Cum: 08:30 – 18:00<br/>Cumartesi: 08:30 – 14:00<br/>Pazar: Kapalı</p>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span>© 2027 BAYEDİ GÖLGELENDİRME SİSTEMLERİ SAN. VE TİC. A.Ş.</span>
+        <span>MILANO OBSIDIAN LUXURY EDITION · EUR (€) · KDV HARİÇ</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="../index.html" class="hub-pill" data-i18n="hub_pill">← 4 Konsept Hub</a>
+
+<script>
+/* ---------------- VERIFIED 2027 BAYEDİ DATA (FROM brand_data.json) ---------------- */
+const SYSTEMS = [
+  {
+    id: 'byd_micro_100', pin: '02', code: 'BYD MICRO 100',
+    cat_tr: 'Dikey Zip Perde', cat_en: 'Vertical Zip Screen',
+    sub_tr: 'Kompakt 100 mm Kasa Dikey Zip Perde', sub_en: 'Compact 100 mm Cassette Vertical Zip Screen',
+    desc_tr: 'İnce mimari cepheler, pencere boşlukları ve pergola yan kapamaları için ultra kompakt 100×100 mm ekstrüzyon alüminyum kasa geometrisiyle rüzgar kilitli dış cephe konforu.',
+    desc_en: 'Ultra-compact 100×100 mm extruded aluminium cassette engineered for sleek residential facades, window openings, and pergola side enclosures with wind-locked zip guidance.',
+    photo: '../assets/photo_byd_micro_100.jpg',
+    render3d: '../assets/render_byd_vertical_3d.png',
+    renderExp: '../assets/render_byd_exploded.png',
+    specs_tr: [['Kasa Profili', '100 × 100 mm'], ['Max Ölçü', '6.000 × 4.000 mm (19.69×13.12 ft)'], ['Motor (Dahil)', '20 Nm Somfy/Becker/Nice'], ['2027 EUR Aralığı', '430 € – 2.261 €']],
+    specs_en: [['Cassette Profile', '100 × 100 mm'], ['Max Size', '6,000 × 4,000 mm (19.69×13.12 ft)'], ['Motor (Incl.)', '20 Nm Somfy/Becker/Nice'], ['2027 EUR Range', '430 € – 2,261 €']],
+    estimable: true
+  },
+  {
+    id: 'byd_macro_125', pin: '06', code: 'BYD MACRO 125',
+    cat_tr: 'Geniş Açıklık Zip', cat_en: 'Wide-Span Zip',
+    sub_tr: 'Geniş Açıklık 125 mm Kasa Dikey Zip & Transparan PVC', sub_en: 'Heavy-Duty 125 mm Cassette Wide-Span Zip & Clear PVC',
+    desc_tr: 'Geniş açıklıklı ticari cepheler, otel terasları ve yüksek cam açıklıkları için güçlendirilmiş 125×125 mm kasa, 6 m yükseklik ve 7 m genişliğe kadar Transparan PVC seçeneği.',
+    desc_en: 'Heavy-duty 125×125 mm aluminium cassette engineered for wide commercial facades, hospitality terraces, and tall glass spans up to 6 m height, including Clear PVC up to 7 m width.',
+    photo: '../assets/photo_byd_macro_125.jpg',
+    render3d: '../assets/render_byd_macro_angle.png',
+    renderExp: '../assets/render_byd_exploded.png',
+    specs_tr: [['Kasa Profili', '125 × 125 mm'], ['Max Ölçü', '6.000×6.000 mm (7 m PVC)'], ['Motor / Boru', '20 Nm Dahil · >5m Ø100 mm'], ['2027 EUR Aralığı', '412 € – 3.721 €']],
+    specs_en: [['Cassette Profile', '125 × 125 mm'], ['Max Size', '6,000×6,000 mm (7 m PVC)'], ['Motor / Tube', '20 Nm Incl. · >5m Ø100 mm'], ['2027 EUR Range', '412 € – 3,721 €']],
+    estimable: true
+  },
+  {
+    id: 'sky_luna_1500', pin: '05', code: 'SKY LUNA 1500',
+    cat_tr: 'Yaylı Tavan Zip', cat_en: 'Spring Ceiling Zip',
+    sub_tr: 'Paslanmaz Çelik Yaylı Tavan Zip Perde Sistemi', sub_en: 'Stainless Tension-Spring Ceiling & Skylight Zip Screen',
+    desc_tr: 'Cam tavanlı kış bahçeleri, skylight açıklıklar ve veranda çatıları için paslanmaz çelik yay geri çekme teknolojisiyle sessiz, verimli ve 36 m²’ye kadar kesintisiz güneş kontrolü.',
+    desc_en: 'Stainless-steel tension spring horizontal and inclined roof shading system for conservatories, glass roofs, and verandas covering up to 36 m² with quiet motor operation.',
+    photo: '../assets/photo_sky_luna_1500.jpg',
+    render3d: '../assets/render_sky_ceiling_3d.png',
+    renderExp: '../assets/render_sky_luna_exploded.png',
+    specs_tr: [['Gerdirme', 'Paslanmaz Çelik Yay'], ['Max Ölçü', '6.000 × 6.000 mm (19.69 ft)'], ['Motor (Dahil)', '40 Nm Tüp Motor'], ['2027 EUR Aralığı', '803 € – 3.828 €']],
+    specs_en: [['Tension Tech', 'Stainless Steel Spring'], ['Max Size', '6,000 × 6,000 mm (19.69 ft)'], ['Motor (Incl.)', '40 Nm Tubular Motor'], ['2027 EUR Range', '803 € – 3,828 €']],
+    estimable: true
+  },
+  {
+    id: 'sky_nova_1600', pin: '04', code: 'SKY NOVA 1600',
+    cat_tr: 'Amortisörlü Tavan', cat_en: 'Gas-Strut Ceiling',
+    sub_tr: 'Çift Gaz Amortisörlü Tavan Zip Perde Sistemi', sub_en: 'Dual Gas Shock Absorber Ceiling Zip Screen',
+    desc_tr: 'Geniş yatay ve eğimli cam çatılarda kumaş sarkmasını tamamen ortadan kaldıran çift gazlı amortisör gerdirme teknolojisi ile üst segment mimari tavan gölgelendirme.',
+    desc_en: 'Flagship architectural roof shading system featuring dual gas shock absorber tensioning for zero fabric sag across wide horizontal and sloped glass roofs up to 36 m².',
+    photo: '../assets/photo_sky_nova_1600.jpg',
+    render3d: '../assets/render_sky_ceiling_3d.png',
+    renderExp: '../assets/render_sky_nova_exploded.png',
+    specs_tr: [['Gerdirme', 'Çift Gaz Amortisörü'], ['Max Ölçü', '6.000 × 6.000 mm (19.69 ft)'], ['Motor (Dahil)', '40 Nm Tüp Motor'], ['2027 EUR Aralığı', '993 € – 4.073 €']],
+    specs_en: [['Tension Tech', 'Dual Gas Shock Absorbers'], ['Max Size', '6,000 × 6,000 mm (19.69 ft)'], ['Motor (Incl.)', '40 Nm Tubular Motor'], ['2027 EUR Range', '993 € – 4,073 €']],
+    estimable: true
+  },
+  {
+    id: 'sky_velar_1700', pin: '07', code: 'SKY VELAR 1700',
+    cat_tr: 'Mimari Pergola', cat_en: 'Motorized Pergola',
+    sub_tr: 'Entegre Taşıyıcılı & Gizli Drenajlı Pergola', sub_en: 'Structural Motorized Pergola with Concealed Drainage',
+    desc_tr: 'Büyük teraslar, villa bahçeleri ve ticari açık alanlar için entegre taşıyıcı ayak, gizli su tahliye kanalı ve yüksek gergili motorlu tavan gölgelendirme sistemi.',
+    desc_en: 'Architectural motorized pergola roof system with integrated structural posts, concealed rainwater drainage, LED lighting, and high-tension weatherproof membranes.',
+    photo: '../assets/photo_sky_velar.jpg',
+    render3d: null, renderExp: null,
+    specs_tr: [['Kumaş', 'Blackout PVC / Soltis'], ['Otomasyon', 'Somfy / Becker / Nice'], ['Opsiyonlar', 'Entegre LED & Yan Zip'], ['Fiyatlandırma', 'Proje Bazlı Teklif']],
+    specs_en: [['Membrane', 'Blackout PVC / Soltis'], ['Automation', 'Somfy / Becker / Nice'], ['Options', 'Integrated LED & Side Zip'], ['Pricing', 'Project-Based Quotation']],
+    estimable: false
+  },
+  {
+    id: 'wio_awning', pin: '01', code: 'WIO AWNING',
+    cat_tr: 'Pencere Tentesi', cat_en: 'Window Awning',
+    sub_tr: 'Ayarlanabilir Açılı Gergili Pencere Tentesi', sub_en: 'Adjustable Tensioned Drop-Arm Facade Awning',
+    desc_tr: 'Klasik ve modern cephelere mimari karakter katan, 0°–160° ayarlanabilir eğim açılı ve gergili düşer kol pencere tentesi. İç mekan ısı kazancını yüksek oranda düşürür.',
+    desc_en: 'Architectural drop-arm window awning with 0°–160° adjustable projection angle and tensioned side arms for passive solar cooling and timeless European facade aesthetics.',
+    photo: '../assets/photo_wio_awning.jpg',
+    render3d: null, renderExp: null,
+    specs_tr: [['Kol Açısı', '0° – 160° Ayarlanabilir'], ['Kumaş', 'Serge Ferrari / Akrilik'], ['Tahrik', 'Motorlu / Manuel'], ['Fiyatlandırma', 'Proje Bazlı Teklif']],
+    specs_en: [['Arm Angle', '0° – 160° Adjustable'], ['Fabric', 'Serge Ferrari / Acrylic'], ['Drive', 'Motorized / Manual'], ['Pricing', 'Project-Based Quotation']],
+    estimable: false
+  },
+  {
+    id: 'neva_awning', pin: '03', code: 'NEVA AWNING',
+    cat_tr: 'Tam Kasetli Tente', cat_en: 'Full-Cassette Awning',
+    sub_tr: 'Aerodinamik Tam Korumalı Teras Tentesi', sub_en: 'Aerodynamic Full-Cassette Terrace Awning',
+    desc_tr: 'Kapandığında kumaş ve mafsal kollarını tam koruma altına alan aerodinamik tam kasetli teras tentesi. Geniş balkonlar, verandalar ve otel oturma alanları için idealdir.',
+    desc_en: 'Sleek full-cassette articulated arm awning shielding fabric and mechanics completely when retracted, compatible with wind sensors for luxury terraces and hospitality patios.',
+    photo: '../assets/photo_neva_awning.jpg',
+    render3d: null, renderExp: null,
+    specs_tr: [['Kaset', 'Tam Kapalı Alüminyum'], ['Kumaş', 'Serge Ferrari / Soltis'], ['Güvenlik', 'Rüzgar Sensörü Uyumlu'], ['Fiyatlandırma', 'Proje Bazlı Teklif']],
+    specs_en: [['Cassette', 'Full-Enclosed Aluminium'], ['Fabric', 'Serge Ferrari / Soltis'], ['Safety', 'Wind Sensor Compatible'], ['Pricing', 'Project-Based Quotation']],
+    estimable: false
+  }
+];
+
+/* Exact 2027 EUR Estimator Grids from brand_data.json */
+const GRIDS = {
+  byd_micro_100_helio: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000],
+    limit: 15.0, ceiling: false,
+    m: {
+      1000:[430,488,545,602,659,716,774,830,888,945,1003],
+      1500:[470,533,596,659,721,784,847,910,973,1036,1099],
+      2000:[509,578,647,716,784,854,922,991,1059,1128,1197],
+      2500:[549,624,698,773,847,922,996,1071,1145,1220,1295],
+      3000:[588,669,749,829,909,990,1070,1151,1231,1311,1391],
+      3500:[628,714,800,886,972,1058,1144,1231,1317,1403,1489],
+      4000:[667,759,850,943,1034,1127,1218,1310,1403,1494,1586]
+    }
+  },
+  byd_micro_100_sf: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000],
+    limit: 15.0, ceiling: false,
+    m: {
+      1000:[459,530,602,672,743,815,886,958,1029,1099,1171],
+      1500:[512,596,680,764,848,932,1016,1100,1184,1310,1352],
+      2000:[566,662,759,856,953,1050,1147,1243,1341,1437,1534],
+      2500:[619,729,783,948,1057,1168,1277,1387,1496,1606,1716],
+      3000:[673,795,857,1040,1162,1285,1408,1530,1653,1775,1897],
+      3500:[725,861,996,1132,1267,1403,1538,1674,1808,1943,2079],
+      4000:[779,928,1076,1224,1372,1520,1668,1816,1964,2113,2261]
+    }
+  },
+  byd_macro_125_helio: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 15.0, ceiling: false,
+    m: {
+      1000:[412,464,515,568,619,672,724,776,828,881,932],
+      1500:[450,509,567,625,682,740,798,857,914,972,1030],
+      2000:[490,554,617,681,745,808,872,937,1000,1064,1128],
+      2500:[529,599,669,738,807,877,947,1016,1086,1155,1224],
+      3000:[569,645,719,795,870,946,1027,1096,1172,1246,1322],
+      3500:[609,690,771,851,932,1014,1095,1176,1257,1339,1420],
+      4000:[648,735,822,908,995,1082,1169,1256,1343,1430,1516],
+      4500:[688,780,872,965,1058,1151,1243,1336,1429,1521,1614],
+      5000:[727,825,924,1022,1120,1219,1318,1415,1514,1613,1711],
+      5500:[766,870,974,1079,1183,1287,1391,1496,1600,1704,1808],
+      6000:[805,916,1026,1136,1245,1355,1466,1576,1686,1795,1906]
+    }
+  },
+  byd_macro_125_sf: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 15.0, ceiling: false,
+    m: {
+      1000:[440,506,572,638,704,771,837,903,969,1035,1101],
+      1500:[493,572,651,730,809,888,967,1046,1126,1204,1283],
+      2000:[546,638,730,822,913,1006,1097,1190,1281,1373,1465],
+      2500:[599,704,809,913,1018,1123,1227,1332,1437,1541,1646],
+      3000:[653,771,888,1006,1123,1241,1359,1475,1593,1710,1828],
+      3500:[707,837,967,1098,1228,1359,1489,1619,1749,1879,2010],
+      4000:[760,903,1047,1190,1332,1476,1619,1762,1905,2048,2191],
+      4500:[814,970,1126,1282,1437,1594,1749,1906,2061,2218,2373],
+      5000:[867,1036,1204,1373,1542,1711,1879,2048,2218,2386,2555],
+      5500:[921,1102,1284,1466,1647,1828,2010,2191,2373,2555,2736],
+      6000:[974,1169,1363,1557,1751,1946,2141,2335,2529,2724,2918]
+    }
+  },
+  byd_macro_125_transparan: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000,6500,7000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: null, ceiling: false,
+    m: {
+      1000:[463,542,622,700,780,859,939,1017,1097,1177,1256,1336,1414],
+      1500:[520,613,708,801,895,989,1082,1176,1269,1364,1457,1551,1645],
+      2000:[576,685,793,902,1010,1118,1226,1334,1443,1551,1659,1767,1875],
+      2500:[634,756,879,1002,1124,1247,1370,1493,1616,1738,1861,1983,2106],
+      3000:[691,827,965,1102,1239,1376,1514,1651,1788,1926,2062,2200,2337],
+      3500:[748,900,1051,1202,1354,1506,1658,1809,1961,2113,2264,2416,2567],
+      4000:[804,971,1137,1303,1469,1635,1802,1968,2134,2299,2466,2632,2798],
+      4500:[862,1043,1223,1404,1584,1765,1946,2126,2307,2487,2668,2849,3029],
+      5000:[919,1114,1308,1504,1699,1894,2089,2284,2479,2674,2870,3064,3259],
+      5500:[975,1185,1394,1604,1813,2023,2233,2442,2652,2861,3071,3280,3490],
+      6000:[1032,1257,1480,1704,1929,2152,2376,2601,2824,3049,3273,3496,3721]
+    }
+  },
+  sky_luna_1500_helio: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 19.5, ceiling: true,
+    m: {
+      1000:[803,883,963,1044,1124,1203,1284,1364,1444,1525,1604],
+      1500:[866,952,1038,1124,1210,1296,1382,1468,1554,1640,1726],
+      2000:[929,1022,1113,1204,1297,1388,1479,1572,1663,1756,1847],
+      2500:[992,1090,1188,1285,1383,1481,1578,1676,1773,1870,1968],
+      3000:[1056,1159,1263,1366,1469,1573,1676,1780,1883,1986,2090],
+      3500:[1119,1229,1338,1447,1556,1665,1775,1883,1992,2101,2210],
+      4000:[1182,1298,1412,1528,1642,1757,1872,1987,2102,2217,2332],
+      4500:[1246,1367,1488,1608,1728,1849,1970,2091,2211,2332,2453],
+      5000:[1309,1435,1562,1688,1815,1941,2069,2195,2322,2448,2574],
+      5500:[1372,1505,1637,1769,1902,2034,2166,2298,2431,2563,2695],
+      6000:[1436,1574,1712,1850,1988,2126,2264,2402,2540,2679,2816]
+    }
+  },
+  sky_luna_1500_sf: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 19.5, ceiling: true,
+    m: {
+      1000:[831,925,1020,1114,1208,1302,1397,1491,1584,1679,1773],
+      1500:[908,1015,1122,1230,1337,1444,1551,1658,1765,1872,1979],
+      2000:[986,1106,1225,1345,1465,1584,1705,1825,1945,2064,2184],
+      2500:[1063,1196,1328,1461,1594,1726,1860,1992,2124,2258,2390],
+      3000:[1140,1286,1431,1577,1722,1868,2013,2159,2305,2450,2596],
+      3500:[1218,1377,1534,1693,1851,2010,2167,2326,2484,2643,2800],
+      4000:[1295,1466,1637,1808,1979,2150,2322,2493,2664,2835,3006],
+      4500:[1372,1556,1740,1925,2108,2292,2476,2660,2844,3028,3212],
+      5000:[1450,1646,1844,2040,2237,2434,2630,2828,3024,3220,3418],
+      5500:[1527,1737,1947,2156,2366,2575,2785,2995,3204,3414,3623],
+      6000:[1604,1827,2050,2272,2494,2716,2939,3162,3384,3606,3828]
+    }
+  },
+  sky_nova_1600_helio: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 19.5, ceiling: true,
+    m: {
+      1000:[993,1085,1176,1267,1359,1450,1541,1633,1724,1815,1907],
+      1500:[1051,1149,1245,1343,1440,1537,1634,1731,1828,1926,2022],
+      2000:[1109,1212,1315,1418,1520,1623,1726,1829,1932,2035,2138],
+      2500:[1167,1275,1384,1492,1601,1709,1819,1927,2036,2145,2253],
+      3000:[1223,1338,1452,1568,1682,1797,1911,2025,2140,2254,2369],
+      3500:[1281,1402,1521,1642,1762,1883,2003,2123,2244,2364,2484],
+      4000:[1339,1465,1591,1717,1843,1969,2095,2221,2348,2474,2600],
+      4500:[1397,1528,1660,1791,1924,2056,2187,2319,2451,2583,2715],
+      5000:[1453,1591,1729,1867,2004,2142,2280,2417,2555,2692,2830],
+      5500:[1511,1655,1798,1941,2085,2228,2372,2515,2659,2802,2945],
+      6000:[1569,1718,1867,2016,2165,2315,2464,2613,2763,2912,3061]
+    }
+  },
+  sky_nova_1600_sf: {
+    widths: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    heights: [1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000],
+    limit: 19.5, ceiling: true,
+    m: {
+      1000:[1022,1128,1233,1338,1444,1549,1655,1760,1865,1971,2076],
+      1500:[1093,1212,1329,1448,1567,1684,1803,1922,2039,2158,2275],
+      2000:[1164,1296,1427,1558,1689,1820,1951,2082,2213,2345,2476],
+      2500:[1237,1381,1525,1668,1812,1956,2100,2244,2388,2532,2675],
+      3000:[1308,1465,1621,1778,1935,2092,2248,2405,2561,2718,2875],
+      3500:[1380,1549,1719,1888,2058,2227,2396,2566,2735,2905,3074],
+      4000:[1451,1634,1815,1998,2180,2363,2545,2727,2910,3092,3274],
+      4500:[1523,1718,1913,2108,2303,2498,2693,2889,3084,3279,3474],
+      5000:[1594,1802,2010,2218,2426,2633,2842,3050,3258,3466,3674],
+      5500:[1665,1887,2107,2328,2548,2770,2990,3211,3431,3653,3873],
+      6000:[1737,1971,2204,2438,2671,2905,3138,3373,3606,3840,4073]
+    }
+  }
+};
+
+/* ---------------- BILINGUAL DICTIONARY (TR / EN) ---------------- */
+const I18N = {
+  tr: {
+    nav_sub: 'ARCHITECTURAL EDITION · 2027',
+    nav_systems: 'Koleksiyon', nav_map: 'Mimari Harita', nav_est: '2027 Hesaplayıcı', nav_atelier: 'Kumaş & Otomasyon', nav_corp: 'Kurumsal', nav_cta: 'Bayi / Teklif',
+    hero_kicker: 'COLLECTION 2027 · AVRUPA STANDARTLARINDA GÖLGELENDİRME',
+    hero_title: 'Işık, Mimari <em>ve</em> Sessiz Lüks',
+    hero_slogan: '“Nerede bir ışık varsa, orada Bayedi gölge sistemleri vardır.”',
+    hero_sub: '35 yılı aşkın üretim mühendisliğiyle dikey ve tavan zip perde sistemleri, motorlu pergola ve tam kasetli mimari tenteler — İstanbul Ataşehir 3.000 m² AR-GE tesisinden Avrupa’ya.',
+    hero_cta_1: '2027 EUR Fiyat Hesaplayıcı', hero_cta_2: 'Milano Obsidian Katalog PDF (24s)',
+    kpi_years: 'Yıllık Tecrübe', kpi_area: 'Üretim & AR-GE', kpi_proj: 'Tamamlanan Proje', kpi_war_v: '2 Yıl', kpi_war: 'Üretici Garantisi',
+    sys_eyebrow: '01 · MİMARİ KOLEKSİYON / 7 SİSTEM AİLESİ', sys_title: 'Dikey, Tavan <em>&amp;</em> Pergola Galerisi',
+    sys_desc: '%100 korozyona dayanıklı ekstrüzyon alüminyum profiller, rüzgar kilitli fermuar kılavuzları ve Avrupa otomasyon mühendisliğiyle her cephe için kusursuz mimari oran.',
+    sp_title: 'ALABASTER 3D TEKNİK PLAKA', sp_3d: '3D İzometrik', sp_exp: 'Patlatılmış', lb_est_btn: '2027 Fiyat Hesapla', lb_quote_btn: 'Teklif İste',
+    map_eyebrow: '02 · İNTERAKTİF MİMARİ UYGULAMA HARİTASI', map_title: 'Tek Villa, <em>Yedi</em> Mühendislik Çözümü',
+    map_desc: 'Konut ve ticari yapılarda cephe, cam tavan, kış bahçesi ve teras açıklıklarına göre doğru Bayedi sistemini harita üzerindeki noktalara tıklayarak keşfedin.',
+    vc_btn: 'Galeride & Hesaplayıcıda İncele',
+    est_eyebrow: '03 · 2027 AVRUPA FİYAT HESAPLAYICI (EUR · KDV HARİÇ)', est_title: 'Hassas Mühendislik <em>&amp;</em> Canlı Maliyet',
+    est_desc: '2027 resmi bitmiş ürün fiyat matrisleriyle anlık hesaplama. Tüm liste fiyatlarına Somfy / Somfy IO / Becker / Nice alıcılı tüp motor dahildir.',
+    est_sys_lbl: '1. Sistem Seçimi', est_fab_lbl: '2. Teknik Kumaş Serisi', est_w_lbl: 'Genişlik (W)', est_h_lbl: 'Yükseklik (H)', est_p_lbl: 'Açılım (H)',
+    est_mot_lbl: '3. Motor Tercihi (Liste Fiyatına Dahil / Fark)', est_opt_lbl: '4. Opsiyon & Aksesuarlar',
+    opt_wind: 'Somfy Eolis Rüzgar Sensörü', opt_rem: 'Somfy Tek Kanal Kumanda', opt_post: 'Pergola Dikme (2×300)', opt_led: 'Entegre LED Aydınlatma', opt_ral: 'Özel RAL QUALICOAT Boya', opt_logo: 'Kurumsal Logo Baskı',
+    es_kicker: '2027 LİSTE FİYATI ÖZETİ', es_vat: 'KDV (%20) Hariç · EXW İstanbul', es_btn: 'Bu Konfigürasyonla Teklif Al →',
+    es_note: '* Katalog ara ölçüleri Helio/Serge Ferrari’de bir üst 250 mm, Transparan PVC’de bir üst 500 mm basamağına yuvarlanır. 5 m üzeri açıklıklarda Ø100 mm boru farkı (+10 €/m) otomatik eklenir.',
+    at_eyebrow: '04 · TEKNİK KUMAŞ KOLEKSİYONU & AVRUPA OTOMASYON', at_title: 'Kumaş <em>&amp;</em> Motor Atölyesi',
+    at_desc: 'Belçika Copaco Helio, Fransız Serge Ferrari Soltis (Précontraint®), Blackout ve optik sınıf Transparan PVC — stoktan kesintisiz üretim gücü.',
+    fab_helio_d: 'Yüksek UV dayanımlı, nefes alan fiberglas dış cephe screen kumaşı. Doğal ışık kontrolü ve termal konfor.',
+    fab_sf_d: 'Patentli Précontraint® teknolojisi ile sıfır esneme, üstün güneş ısısı kalkanı ve uzun ömürlü dış mekan performansı.',
+    fab_bo_d: 'Işık geçirmez tam karartma kumaş serisi; yatak odaları, oteller ve sunum mekanları için idealdir. (SKY tavan serilerinde tavsiye edilmez.)',
+    fab_pvc_d: 'Kafe, restoran ve kış bahçelerinde manzarayı kesmeden rüzgar ve yağmur koruması sağlayan kristal şeffaf PVC.',
+    auto_mot_h: 'Avrupa Motor Seçenekleri', auto_mot_sub: 'DİKEY 20 Nm · TAVAN 40 Nm ALICILI TÜP MOTOR', auto_rem_h: 'Kumanda, Solar & Sensörler',
+    th_brand: 'Marka', th_series: 'Seri / Özellik', th_diff: 'Fark', th_opt: 'Aksesuar / Kumanda', th_ch: 'Kapsam', th_price: 'Fiyat',
+    her_eyebrow: '05 · KURUMSAL MİRAS, ÜRETİM & İHRACAT LOJİSTİĞİ', her_title: '35 Yıllık <em>Mühendislik</em> Güveni',
+    her_desc: 'Türkiye’nin 81 ilindeki yetkili bayilerimizden Avrupa Birliği, Balkanlar ve MENA bölgesindeki prestijli mimari projelere kesintisiz üretim ve ISPM-15 ihracat güvencesi.',
+    sec_1: 'Kış Bahçesi', sec_2: 'Konutlar & Villalar', sec_3: 'Kurumsal Ofisler', sec_4: 'Mağaza & AVM', sec_5: 'Otel & Tatil Köyleri',
+    her_story: '<strong>Bayedi Gölgelendirme Sistemleri A.Ş.</strong> olarak, 35 yılı aşkın üretim tecrübemizle dış mekan gölgelendirme ve mimari zip perde sistemlerinde hem Türkiye’de hem de uluslararası pazarlarda güçlü bir çözüm ortağıyız. 3.000 m² modern üretim ve AR-GE tesisimiz ile 50’yi aşkın deneyimli mühendis ve üretim kadromuzla, perakende ve toptan bayilerimiz aracılığıyla dünya genelinde projelere hayat veriyoruz.',
+    her_m_h: 'Misyonumuz', her_m_d: 'Güçlü stok kapasitesi, optimum mühendislik değeri ve hızlı sevkiyatla kesintisiz hizmet sunarak AR-GE yatırımlarıyla kalite standartlarını yukarı taşımak.',
+    her_v_h: 'Vizyonumuz', her_v_d: 'Üretim teknolojilerine sürekli yatırım yaparak mimari gölgelendirme alanında ulusal ve küresel ölçekte ilk tercih edilen referans marka olmak.',
+    fac_cap_l: 'Genel Merkez, 3.000 m² Üretim & AR-GE Tesisleri · Ataşehir / İstanbul', fac_cap_r: 'EXW İstanbul · QUALICOAT · 2 Yıl Üretici Garantisi',
+    exp_h: 'İhracat Paketleme & ISPM-15 Sandıklama', exp_p: 'Özel kesim yüksek yoğunluklu EPS köpük tamponlu kraft koli ve uluslararası sevkiyatlar için ISPM-15 sertifikalı tam kapalı sandık, yarı kapalı kafes veya açık palet seçenekleri.', exp_seal: 'ISPM-15 · 2 YIL GARANTİ',
+    con_eyebrow: '06 · B2B BAYİLİK & MİMARİ PROJE CONCIERGE', con_title: 'Güçlü Üretici ile <em>Büyüyün</em>',
+    con_desc: 'Yetkili bayilik başvurusu veya mimari proje teklifiniz için doğrudan Ataşehir mühendislik ekibimizle iletişime geçin.',
+    p1_h: 'Bayilere Özel Yüksek Kâr Marjı', p1_d: 'Üreticiden doğrudan bitmiş ürün ve profil/aksesuar tedariki ile rekabetçi Avrupa fiyatlandırması.',
+    p2_h: '44 Stok Kumaş & Hızlı Sevkiyat', p2_d: 'Copaco Helio, Serge Ferrari Soltis, Blackout ve 4 motor markasıyla stoktan kesintisiz teslimat.',
+    p3_h: 'Mühendislik, 3D Detay & Eğitim Desteği', p3_d: 'Montaj eğitimleri, statik ölçü danışmanlığı, 2 yıl üretici garantisi ve onaylı revizelerde 2 hafta fabrika teslim.',
+    dl_pdf: '2027 Milano Obsidian PDF', ft_quote: 'Mimari Proje Teklifi', ft_dealer: 'Bayilik Başvurusu',
+    lbl_name: 'Ad Soyad *', lbl_company: 'Firma / Mimarlık Ofisi *', lbl_phone: 'Telefon / WhatsApp *', lbl_email: 'E-Posta *', lbl_sys: 'İlgilenilen Sistem / Profil', lbl_notes: 'Proje Ölçüleri & Notlar', btn_submit: 'Talebi Gönder',
+    ft_desc: '35+ yıllık mühendislik tecrübesiyle Avrupa standartlarında dış mekan gölgelendirme sistemleri.',
+    ft_hq: 'Genel Merkez & Üretim', ft_contact: 'İletişim', ft_hours_h: 'Çalışma Saatleri',
+    ft_hours_v: 'Pzt – Cum: 08:30 – 18:00<br/>Cumartesi: 08:30 – 14:00<br/>Pazar: Kapalı',
+    hub_pill: '← 4 Konsept Hub'
+  },
+  en: {
+    nav_sub: 'ARCHITECTURAL EDITION · 2027',
+    nav_systems: 'Collection', nav_map: 'Villa Map', nav_est: '2027 Estimator', nav_atelier: 'Fabrics & Motors', nav_corp: 'Heritage', nav_cta: 'Dealer / Quote',
+    hero_kicker: 'COLLECTION 2027 · EUROPEAN ARCHITECTURAL SHADING',
+    hero_title: 'Light, Architecture <em>&amp;</em> Quiet Luxury',
+    hero_slogan: '“Wherever there is light, Bayedi architectural shading defines comfort.”',
+    hero_sub: 'Over 35 years of engineering wind-locked vertical & ceiling zip screens, motorized pergolas, and full-cassette awnings — from our 3,000 m² Istanbul R&D facility to Europe.',
+    hero_cta_1: '2027 EUR Price Estimator', hero_cta_2: 'Milano Obsidian Catalog PDF (24p)',
+    kpi_years: 'Years Excellence', kpi_area: 'Production & R&D', kpi_proj: 'Completed Projects', kpi_war_v: '2-Year', kpi_war: 'Factory Warranty',
+    sys_eyebrow: '01 · ARCHITECTURAL COLLECTION / 7 SYSTEM LINES', sys_title: 'Vertical, Ceiling <em>&amp;</em> Pergola Gallery',
+    sys_desc: '100% corrosion-resistant extruded aluminium profiles, wind-locked zip guidance, and European tubular automation crafted for contemporary architecture.',
+    sp_title: 'ALABASTER 3D SPECIMEN PLATE', sp_3d: '3D Isometric', sp_exp: 'Exploded', lb_est_btn: 'Estimate 2027 Price', lb_quote_btn: 'Request Quote',
+    map_eyebrow: '02 · INTERACTIVE VILLA APPLICATION MAP', map_title: 'One Villa, <em>Seven</em> Engineered Systems',
+    map_desc: 'Explore how each Bayedi system integrates seamlessly across windows, conservatories, terraces, and facades by selecting any architectural hotspot.',
+    vc_btn: 'Inspect in Gallery & Estimator',
+    est_eyebrow: '03 · 2027 EUROPEAN PRICE ESTIMATOR (EUR · EXCL. VAT)', est_title: 'Precision Engineering <em>&amp;</em> Live Costing',
+    est_desc: 'Instant pricing directly from official 2027 finished-product EUR matrices. All list prices include Somfy / Somfy IO / Becker / Nice tubular motors.',
+    est_sys_lbl: '1. Select System', est_fab_lbl: '2. Technical Fabric Series', est_w_lbl: 'Width (W)', est_h_lbl: 'Height (H)', est_p_lbl: 'Projection (H)',
+    est_mot_lbl: '3. Motor Selection (Included / Adjustment)', est_opt_lbl: '4. Options & Accessories',
+    opt_wind: 'Somfy Eolis Wind Sensor', opt_rem: 'Somfy 1-Channel Remote', opt_post: 'Pergola Posts (2×300)', opt_led: 'Integrated LED Lighting', opt_ral: 'Custom RAL QUALICOAT', opt_logo: 'Custom Logo Print',
+    es_kicker: '2027 LIST PRICE SUMMARY', es_vat: 'Excl. VAT · EXW Istanbul', es_btn: 'Request Quote with This Config →',
+    es_note: '* Catalog intermediate sizes round up to the next 250 mm (Helio/Serge Ferrari) or 500 mm (Clear PVC). Widths >5 m automatically include Ø100 mm reinforced roller tube (+10 €/m).',
+    at_eyebrow: '04 · TECHNICAL FABRICS & EUROPEAN AUTOMATION', at_title: 'Fabric <em>&amp;</em> Motor Atelier',
+    at_desc: 'Belgian Copaco Helio, French Serge Ferrari Soltis (Précontraint®), 100% opaque Blackout, and optical-grade Transparent PVC — ready from stock.',
+    fab_helio_d: 'High-UV outdoor fiberglass screen fabric delivering balanced daylight filtration and thermal comfort.',
+    fab_sf_d: 'Patented Précontraint® dimensional stability, superior solar heat rejection, and long-term weather durability.',
+    fab_bo_d: '100% light-blocking opaque fabric for hospitality and residential bedrooms (not recommended for SKY ceiling systems).',
+    fab_pvc_d: 'Optical-grade clear PVC enclosure engineered for panoramic wind & rain shielding on BYD MACRO 125.',
+    auto_mot_h: 'European Motor Options', auto_mot_sub: 'VERTICAL 20 Nm · CEILING 40 Nm TUBULAR MOTORS', auto_rem_h: 'Remotes, Solar & Sensors',
+    th_brand: 'Brand', th_series: 'Series / Spec', th_diff: 'Diff.', th_opt: 'Accessory / Remote', th_ch: 'Channels / Scope', th_price: 'Price',
+    her_eyebrow: '05 · CORPORATE HERITAGE, PRODUCTION & EXPORT', her_title: '35 Years of <em>Engineering</em> Trust',
+    her_desc: 'Supplying authorized dealers across all 81 Turkish provinces, the European Union, Balkans, and MENA with ISPM-15 export crating.',
+    sec_1: 'Winter Gardens', sec_2: 'Residences & Villas', sec_3: 'Corporate Offices', sec_4: 'Retail & Malls', sec_5: 'Hotels & Resorts',
+    her_story: 'With over 35 years of manufacturing excellence, <strong>Bayedi Shading Systems Inc.</strong> is a trusted architectural shading partner across Turkey and international markets. From our 3,000 m² production and R&D facility in Istanbul with 50+ specialists, we engineer zip screens, pergolas, and full-cassette awnings built to European precision.',
+    her_m_h: 'Our Mission', her_m_d: 'Deliver uninterrupted service through strong inventory capacity, agile logistics, and optimal engineering value while advancing industry standards via R&D.',
+    her_v_h: 'Our Vision', her_v_d: 'Become a globally recognized reference brand in architectural shading through continuous manufacturing investment and dependable export logistics.',
+    fac_cap_l: 'Headquarters, 3,000 m² Production & R&D Facility · Ataşehir / Istanbul', fac_cap_r: 'EXW Istanbul · QUALICOAT · 2-Year Manufacturer Warranty',
+    exp_h: 'Export Packaging & ISPM-15 Crating', exp_p: 'Custom-molded high-density EPS foam buffers inside kraft cartons, plus ISPM-15 certified enclosed crates, slatted crates, or open frames for global freight.', exp_seal: 'ISPM-15 · 2-YEAR WARRANTY',
+    con_eyebrow: '06 · B2B DEALERSHIP & ARCHITECTURAL CONCIERGE', con_title: 'Grow With a <em>Direct</em> Manufacturer',
+    con_desc: 'Connect directly with our Ataşehir engineering team for authorized dealership partnerships or tailored project quotations.',
+    p1_h: 'High Dealer Margins', p1_d: 'Factory-direct finished systems and extruded profiles/accessories with competitive European pricing.',
+    p2_h: '44 Stock Fabrics & Agile Dispatch', p2_d: 'Uninterrupted fulfillment across Copaco Helio, Serge Ferrari Soltis, Blackout, and 4 motor brands.',
+    p3_h: 'Engineering, 3D CAD & Training', p3_d: 'Installation training, wind-load sizing consultancy, 2-year warranty, and 2-week factory service turnaround.',
+    dl_pdf: '2027 Milano Obsidian PDF', ft_quote: 'Architectural Quote', ft_dealer: 'Dealer Application',
+    lbl_name: 'Full Name *', lbl_company: 'Company / Architecture Studio *', lbl_phone: 'Phone / WhatsApp *', lbl_email: 'Email Address *', lbl_sys: 'System / Program of Interest', lbl_notes: 'Dimensions & Project Notes', btn_submit: 'Submit Inquiry',
+    ft_desc: 'European-standard architectural outdoor shading systems backed by 35+ years of manufacturing expertise.',
+    ft_hq: 'HQ & Production', ft_contact: 'Contact', ft_hours_h: 'Working Hours',
+    ft_hours_v: 'Mon – Fri: 08:30 – 18:00<br/>Saturday: 08:30 – 14:00<br/>Sunday: Closed',
+    hub_pill: '← 4 Concepts Hub'
+  }
+};
+
+/* ---------------- APPLICATION STATE ---------------- */
+let lang = 'tr';
+let activeSysId = 'byd_micro_100';
+let activeSpecimenView = '3d';
+let activePin = '02';
+
+const estState = {
+  sys: 'byd_micro_100',
+  fab: 'helio',
+  w: 3000,
+  h: 2500,
+  motDiff: 0,
+  motName: 'Somfy / IO / Becker / Nice'
+};
+
+const fmtEur = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+const fmtMm = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' mm';
+const mmToFt = (n) => (n / 304.8).toFixed(2) + ' ft';
+
+/* ---------------- RENDER LOOKBOOK ---------------- */
+function renderTabs() {
+  const wrap = document.getElementById('systemTabs');
+  wrap.innerHTML = SYSTEMS.map((s, idx) => `
+    <button class="sys-tab ${s.id === activeSysId ? 'active' : ''}" data-sys-id="${s.id}" role="tab" aria-selected="${s.id === activeSysId}">
+      <span class="st-num">0${idx + 1}</span>
+      <span class="st-code">${s.code}</span>
+      <span class="st-cat">${lang === 'tr' ? s.cat_tr : s.cat_en}</span>
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.sys-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeSysId = btn.dataset.sysId;
+      activeSpecimenView = '3d';
+      renderTabs();
+      renderLookbook();
+    });
+  });
+}
+
+function renderLookbook() {
+  const s = SYSTEMS.find(x => x.id === activeSysId);
+  document.getElementById('lbPhoto').src = s.photo;
+  document.getElementById('lbPhoto').alt = s.code;
+  document.getElementById('lbBadge').textContent = (lang === 'tr' ? s.cat_tr : s.cat_en).toUpperCase();
+  document.getElementById('lbSub').textContent = lang === 'tr' ? s.sub_tr : s.sub_en;
+  document.getElementById('lbTitle').textContent = s.code;
+  document.getElementById('lbDesc').textContent = lang === 'tr' ? s.desc_tr : s.desc_en;
+
+  const plate = document.getElementById('spPlate');
+  const spImg = document.getElementById('spImg');
+  const spTag = document.getElementById('spTag');
+  const switches = document.getElementById('spSwitches');
+
+  if (s.render3d) {
+    switches.style.display = 'flex';
+    plate.classList.remove('photo-mode');
+    spImg.src = activeSpecimenView === 'exploded' ? s.renderExp : s.render3d;
+    spTag.textContent = activeSpecimenView === 'exploded'
+      ? (lang === 'tr' ? 'PATLATILMIŞ DETAY / EXPLODED' : 'EXPLODED ASSEMBLY / CAD')
+      : (lang === 'tr' ? '3D İZOMETRİK / CAD' : '3D ISOMETRIC / CAD');
+    switches.querySelectorAll('.sp-sw').forEach(b => b.classList.toggle('active', b.dataset.view === activeSpecimenView));
+  } else {
+    switches.style.display = 'none';
+    plate.classList.add('photo-mode');
+    spImg.src = s.photo;
+    spTag.textContent = lang === 'tr' ? 'PROJE BAZLI MİMARİ DETAY' : 'PROJECT-BASED DETAIL';
+  }
+
+  const specs = lang === 'tr' ? s.specs_tr : s.specs_en;
+  document.getElementById('lbSpecBar').innerHTML = specs.map(([k, v]) => `
+    <div class="lsb-cell">
+      <div class="lsb-k">${k}</div>
+      <div class="lsb-v num">${v}</div>
+    </div>
+  `).join('');
+
+  const estBtn = document.getElementById('lbEstimateBtn');
+  estBtn.style.display = s.estimable ? 'inline-flex' : 'none';
+}
+
+document.querySelectorAll('.sp-sw').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeSpecimenView = btn.dataset.view;
+    renderLookbook();
+  });
+});
+
+document.getElementById('lbEstimateBtn').addEventListener('click', () => {
+  const s = SYSTEMS.find(x => x.id === activeSysId);
+  if (s && s.estimable) {
+    selectEstSystem(s.id);
+    document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('lbQuoteBtn').addEventListener('click', () => {
+  const s = SYSTEMS.find(x => x.id === activeSysId);
+  prefillConcierge(s.code, '');
+});
+
+/* ---------------- INTERACTIVE VILLA MAP ---------------- */
+const PIN_ORDER = ['01', '02', '03', '04', '05', '06', '07'];
+function renderVillaCard() {
+  const s = SYSTEMS.find(x => x.pin === activePin) || SYSTEMS[0];
+  document.getElementById('vcPinNum').textContent = activePin;
+  document.getElementById('vcCat').textContent = (lang === 'tr' ? s.cat_tr : s.cat_en).toUpperCase();
+  document.getElementById('vcTitle').textContent = activePin === '02' ? 'BYD MICRO 100 / MACRO 125' : s.code;
+  document.getElementById('vcDesc').textContent = lang === 'tr' ? s.desc_tr : s.desc_en;
+
+  const specs = lang === 'tr' ? s.specs_tr : s.specs_en;
+  document.getElementById('vcSpecs').innerHTML = specs.map(([k, v], i) => `
+    <div class="vc-spec-row"><span>${k}</span><strong class="num ${i === 3 ? 'price' : ''}">${v}</strong></div>
+  `).join('');
+
+  document.querySelectorAll('.hotspot').forEach(h => h.classList.toggle('active', h.dataset.pin === activePin));
+
+  const strip = document.getElementById('pinStrip');
+  strip.innerHTML = PIN_ORDER.map(p => {
+    const sys = SYSTEMS.find(x => x.pin === p);
+    return `<button class="pin-chip ${p === activePin ? 'active' : ''}" data-pin="${p}">${p} · ${sys.code}</button>`;
+  }).join('');
+  strip.querySelectorAll('.pin-chip').forEach(b => {
+    b.addEventListener('click', () => { activePin = b.dataset.pin; renderVillaCard(); });
+  });
+}
+
+document.querySelectorAll('.hotspot').forEach(h => {
+  h.addEventListener('click', () => { activePin = h.dataset.pin; renderVillaCard(); });
+});
+
+document.getElementById('vcActionBtn').addEventListener('click', () => {
+  const s = SYSTEMS.find(x => x.pin === activePin) || SYSTEMS[0];
+  activeSysId = s.id;
+  activeSpecimenView = '3d';
+  renderTabs();
+  renderLookbook();
+  if (s.estimable) selectEstSystem(s.id);
+  document.getElementById('systems').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------------- LIVE 2027 EUR ESTIMATOR ---------------- */
+function selectEstSystem(sysId) {
+  estState.sys = sysId;
+  const transpBtn = document.getElementById('fabTranspBtn');
+  if (sysId === 'byd_macro_125') {
+    transpBtn.disabled = false;
+  } else {
+    transpBtn.disabled = true;
+    if (estState.fab === 'transparan') estState.fab = 'helio';
+  }
+  document.querySelectorAll('#estSystemBtns .est-opt').forEach(b => b.classList.toggle('active', b.dataset.sys === sysId));
+  document.querySelectorAll('#estFabricBtns .est-opt').forEach(b => b.classList.toggle('active', b.dataset.fab === estState.fab));
+  syncEstimatorBounds();
+  updateEstimator();
+}
+
+function syncEstimatorBounds() {
+  const key = `${estState.sys}_${estState.fab}`;
+  const g = GRIDS[key];
+  const wMax = g.widths[g.widths.length - 1];
+  const hMax = g.heights[g.heights.length - 1];
+  const wEl = document.getElementById('widthRange');
+  const hEl = document.getElementById('heightRange');
+  wEl.max = wMax;
+  hEl.max = hMax;
+  if (estState.w > wMax) { estState.w = wMax; wEl.value = wMax; }
+  if (estState.h > hMax) { estState.h = hMax; hEl.value = hMax; }
+  document.getElementById('wMaxBound').textContent = fmtMm(wMax);
+  document.getElementById('hMaxBound').textContent = fmtMm(hMax);
+
+  const isCeil = g.ceiling;
+  document.getElementById('wrapPost').style.display = isCeil ? 'flex' : 'none';
+  document.getElementById('wrapLed').style.display = isCeil ? 'flex' : 'none';
+  if (!isCeil) {
+    document.getElementById('optPost').checked = false;
+    document.getElementById('optLed').checked = false;
+  }
+  document.getElementById('hAxisLbl').textContent = isCeil
+    ? I18N[lang].est_p_lbl
+    : I18N[lang].est_h_lbl;
+}
+
+function updateEstimator() {
+  const key = `${estState.sys}_${estState.fab}`;
+  const g = GRIDS[key];
+  const wIdx = g.widths.indexOf(estState.w);
+  const basePrice = g.m[estState.h][wIdx];
+  const areaM2 = (estState.w * estState.h) / 1_000_000;
+
+  // Automatic >5 m Ø100 mm tube surcharge (+10 €/m)
+  const tubeExtra = estState.w > 5000 ? Math.round((estState.w / 1000) * 10) : 0;
+  const windExtra = document.getElementById('optWind').checked ? 146 : 0;
+  const remExtra = document.getElementById('optRemote').checked ? 40 : 0;
+  const postExtra = (g.ceiling && document.getElementById('optPost').checked) ? 190 : 0;
+  const ledExtra = (g.ceiling && document.getElementById('optLed').checked) ? 340 : 0;
+  const logoExtra = document.getElementById('optLogo').checked ? 49 : 0;
+  const customRal = document.getElementById('optRal').checked;
+
+  const total = basePrice + estState.motDiff + tubeExtra + windExtra + remExtra + postExtra + ledExtra + logoExtra;
+
+  document.getElementById('wValTag').textContent = `${fmtMm(estState.w)} · ${mmToFt(estState.w)}`;
+  document.getElementById('hValTag').textContent = `${fmtMm(estState.h)} · ${mmToFt(estState.h)}`;
+
+  const sysObj = SYSTEMS.find(x => x.id === estState.sys);
+  const fabLabel = estState.fab === 'helio' ? 'HELIO (COPACO)' : estState.fab === 'sf' ? 'SERGE FERRARI' : 'TRANSPARAN PVC';
+  document.getElementById('esModel').textContent = `${sysObj.code} — ${fabLabel}`;
+  document.getElementById('esTotal').textContent = fmtEur(total);
+
+  // Warranty alert check
+  const alertEl = document.getElementById('esAlert');
+  if (g.limit !== null && areaM2 >= g.limit) {
+    alertEl.classList.add('show');
+    alertEl.innerHTML = lang === 'tr'
+      ? `<strong>Garanti Alan Uyarısı (${areaM2.toFixed(2)} m² ≥ ${g.limit} m²):</strong> Bu ölçü rüzgar ve mekanik yük fiziği nedeniyle standart 2 yıl üretici garantisi kapsamı dışındadır.`
+      : `<strong>Warranty Threshold Alert (${areaM2.toFixed(2)} m² ≥ ${g.limit} m²):</strong> Due to wind-load physics, this oversized area falls outside the standard 2-year warranty.`;
+  } else if (estState.fab === 'transparan') {
+    alertEl.classList.add('show');
+    alertEl.innerHTML = lang === 'tr'
+      ? `<strong>Transparan PVC Bilgilendirme (${areaM2.toFixed(2)} m²):</strong> Doğrudan ısıtıcı maruziyetinde genleşme olabileceğinden mesafe ayarlanmalı ve çerçeveli montaj tercih edilmelidir.`
+      : `<strong>Transparent PVC Advisory (${areaM2.toFixed(2)} m²):</strong> Maintain safe clearance from direct heaters to avoid thermal expansion; framed mounting is recommended.`;
+  } else {
+    alertEl.classList.remove('show');
+  }
+
+  const lines = [
+    [lang === 'tr' ? `Baz Liste Fiyatı (${fmtMm(estState.w)} × ${fmtMm(estState.h)} · ${areaM2.toFixed(2)} m²)` : `Base List Price (${fmtMm(estState.w)} × ${fmtMm(estState.h)} · ${areaM2.toFixed(2)} m²)`, fmtEur(basePrice)],
+    [lang === 'tr' ? `Motor: ${estState.motName}` : `Motor: ${estState.motName}`, estState.motDiff === 0 ? (lang === 'tr' ? 'Dahil (0 €)' : 'Incl. (0 €)') : `${estState.motDiff} €`]
+  ];
+  if (tubeExtra > 0) lines.push([lang === 'tr' ? 'Ø100 mm Boru Takviyesi (>5 m · +10 €/m)' : 'Ø100 mm Heavy Tube (>5 m · +10 €/m)', `+${tubeExtra} €`]);
+  if (windExtra > 0) lines.push(['Somfy Eolis Rüzgar Sensörü', '+146 €']);
+  if (remExtra > 0) lines.push(['Somfy Tek Kanal Kumanda', '+40 €']);
+  if (postExtra > 0) lines.push(['Pergola Dikme (2×300)', '+190 €']);
+  if (ledExtra > 0) lines.push(['Entegre LED Aydınlatma', '+340 €']);
+  if (logoExtra > 0) lines.push(['Logo Baskı', '+49 €']);
+  if (customRal) lines.push([lang === 'tr' ? 'Özel RAL QUALICOAT Boya' : 'Custom RAL Powder Coat', '+2,00 €/kg']);
+
+  document.getElementById('esBreakdown').innerHTML = lines.map(([k, v]) => `
+    <div class="es-line"><span>${k}</span><strong class="num">${v}</strong></div>
+  `).join('');
+}
+
+document.querySelectorAll('#estSystemBtns .est-opt').forEach(b => {
+  b.addEventListener('click', () => selectEstSystem(b.dataset.sys));
+});
+document.querySelectorAll('#estFabricBtns .est-opt').forEach(b => {
+  b.addEventListener('click', () => {
+    if (b.disabled) return;
+    estState.fab = b.dataset.fab;
+    document.querySelectorAll('#estFabricBtns .est-opt').forEach(x => x.classList.toggle('active', x === b));
+    syncEstimatorBounds();
+    updateEstimator();
+  });
+});
+document.querySelectorAll('#estMotorBtns .est-opt').forEach(b => {
+  b.addEventListener('click', () => {
+    estState.motDiff = Number(b.dataset.mot);
+    estState.motName = b.dataset.motName;
+    document.querySelectorAll('#estMotorBtns .est-opt').forEach(x => x.classList.toggle('active', x === b));
+    updateEstimator();
+  });
+});
+document.getElementById('widthRange').addEventListener('input', (e) => { estState.w = Number(e.target.value); updateEstimator(); });
+document.getElementById('heightRange').addEventListener('input', (e) => { estState.h = Number(e.target.value); updateEstimator(); });
+['optWind','optRemote','optPost','optLed','optRal','optLogo'].forEach(id => {
+  document.getElementById(id).addEventListener('change', updateEstimator);
+});
+
+document.getElementById('esApplyQuote').addEventListener('click', () => {
+  const sysObj = SYSTEMS.find(x => x.id === estState.sys);
+  const fabLabel = estState.fab === 'helio' ? 'Helio (Copaco)' : estState.fab === 'sf' ? 'Serge Ferrari' : 'Transparan PVC';
+  const total = document.getElementById('esTotal').textContent;
+  const summary = `${sysObj.code} | ${fabLabel} | ${estState.w}×${estState.h} mm | Motor: ${estState.motName} | Tahmini Liste: ${total} (KDV Hariç)`;
+  prefillConcierge(sysObj.code, summary);
+});
+
+/* ---------------- CONCIERGE FORM ---------------- */
+function prefillConcierge(sysCode, noteText) {
+  const sel = document.getElementById('fSystem');
+  for (const opt of sel.options) {
+    if (opt.value.includes(sysCode)) { sel.value = opt.value; break; }
+  }
+  if (noteText) document.getElementById('fNotes').value = noteText;
+  document.getElementById('concierge').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.querySelectorAll('.ftab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ftab').forEach(x => x.classList.toggle('active', x === btn));
+    document.getElementById('formMode').value = btn.dataset.mode;
+    if (btn.dataset.mode === 'dealer') {
+      document.getElementById('fSystem').value = 'B2B Bayilik / Distribütörlük';
+    }
+  });
+});
+
+document.getElementById('conciergeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const company = document.getElementById('fCompany').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const fb = document.getElementById('formFeedback');
+
+  if (!name || !company || !phone || !email.includes('@')) {
+    fb.className = 'form-feedback err';
+    fb.textContent = lang === 'tr'
+      ? 'Lütfen ad soyad, firma adı, telefon ve geçerli bir e-posta adresi girin.'
+      : 'Please complete your name, company, phone number, and a valid email address.';
+    return;
+  }
+  const modeLabel = document.getElementById('formMode').value === 'dealer'
+    ? (lang === 'tr' ? 'Bayilik Başvurunuz' : 'Your Dealership Application')
+    : (lang === 'tr' ? 'Mimari Proje Teklif Talebiniz' : 'Your Architectural Quote Request');
+  fb.className = 'form-feedback ok';
+  fb.innerHTML = lang === 'tr'
+    ? `<strong>${modeLabel} alındı.</strong> Teşekkürler ${name} (${company}). Ataşehir mühendislik ekibimiz en kısa sürede <strong>${phone}</strong> üzerinden dönüş yapacaktır.`
+    : `<strong>${modeLabel} received.</strong> Thank you ${name} (${company}). Our Istanbul engineering desk will contact you shortly via <strong>${phone}</strong>.`;
+});
+
+/* ---------------- LANGUAGE TOGGLE & MOBILE DRAWER ---------------- */
+function setLanguage(newLang) {
+  lang = newLang;
+  document.documentElement.lang = newLang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === newLang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+  });
+  renderTabs();
+  renderLookbook();
+  renderVillaCard();
+  syncEstimatorBounds();
+  updateEstimator();
+}
+
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.addEventListener('click', () => setLanguage(b.dataset.lang));
+});
+
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('mobileDrawer').classList.toggle('open');
+});
+document.querySelectorAll('#mobileDrawer a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobileDrawer').classList.remove('open'));
+});
+
+/* ---------------- INIT ---------------- */
+renderTabs();
+renderLookbook();
+renderVillaCard();
+syncEstimatorBounds();
+updateEstimator();
+</script>
+</body>
+</html>

@@ -428,6 +428,31 @@
       border-radius: 5px;
     }
 
+    .feature-pill.pill-new {
+      background: linear-gradient(135deg, rgba(197, 160, 89, 0.24), rgba(197, 160, 89, 0.10));
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+      font-weight: 700;
+    }
+
+    .concept-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .concept-new-badge {
+      background: linear-gradient(135deg, var(--gold-500), #B58E46);
+      color: var(--bg-950);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.36);
+    }
+
     .card-actions {
       margin-top: auto;
       display: grid;
@@ -610,7 +635,32 @@
       .hub-hero { padding: 30px 0 24px; }
       .hub-hero-frame { padding: 24px 20px; }
       .hub-metrics-grid { grid-template-columns: 1fr 1fr; }
-      .card-actions { grid-template-columns: 1fr; }
+      .feature-pill.pill-new {
+      background: linear-gradient(135deg, rgba(197, 160, 89, 0.24), rgba(197, 160, 89, 0.10));
+      border-color: var(--gold-500);
+      color: var(--gold-300);
+      font-weight: 700;
+    }
+
+    .concept-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .concept-new-badge {
+      background: linear-gradient(135deg, var(--gold-500), #B58E46);
+      color: var(--bg-950);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.36);
+    }
+
+    .card-actions { grid-template-columns: 1fr; }
       .card-body { padding: 20px; }
       .matrix-card { padding: 22px 18px; }
       .specimen-title { font-size: 21px; }
@@ -681,7 +731,10 @@
               <img src="assets/hero_cover_villa.png" alt="Konsept 1: Avrupa Yeşil & Altın" />
               <div class="preview-overlay"></div>
               <div class="preview-top-bar">
-                <span class="concept-num-badge">CONCEPT 01 · SIGNATURE</span>
+                <div class="concept-badge-group">
+                  <span class="concept-num-badge">CONCEPT 01 · SIGNATURE</span>
+                  <span class="concept-new-badge" data-i18n="c1_new_badge">YENİ: Canlı Fotoğraf Stüdyosu</span>
+                </div>
                 <div class="swatch-strip" title="#112D21 · #C5A059 · #F6F5F0 · #1F2924">
                   <span style="background:#112D21;"></span>
                   <span style="background:#C5A059;"></span>
@@ -698,6 +751,7 @@
               <div class="card-archetype" data-i18n="c1_arch">Kurumsal Avrupa Otoritesi · <span lang="en">Corporate Signature</span></div>
               <p class="card-desc" data-i18n="c1_desc">Bayedi’nin kurumsal çam yeşili ve fırçalanmış şampanya altın kimliğini anıtsal çerçeveli hero, sıcak fildişi teknik çizim sahneleri ve yönetici KPI bandıyla bütünleştiren amiral gemisi kurumsal web dili.</p>
               <div class="feature-pills">
+                <span class="feature-pill pill-new" data-i18n="c1_f0">★ YENİ: Canlı Fotoğraf &amp; <span lang="en">Somfy io</span> Stüdyosu</span>
                 <span class="feature-pill" data-i18n="c1_f1">Anıtsal Altın Çerçeveli Hero</span>
                 <span class="feature-pill" data-i18n="c1_f2">7-Pin Villa Haritası</span>
                 <span class="feature-pill" data-i18n="c1_f3">3D / Patlatılmış CAD Toggle</span>
@@ -910,6 +964,8 @@
         hero_desc: 'Dört farklı Avrupa tasarım ekolünde hazırlanmış, tamamı doğrulanmış 2027 EUR fiyat matrisi, 7-pin interaktif villa haritası, 3D/patlatılmış CAD çizimleri, 44 stok kumaş kodu ve B2B bayilik modülüyle çalışan kurumsal web prototiplerini ve eşleşen PDF katalogları karşılaştırın.',
         m1: 'Özgün Web & PDF Konsepti', m2: 'Mimari Sistem Ailesi',
         m3: 'Doğrulanmış 2027 EUR Hücresi', m4: 'Tamamlanmış Proje Verisi',
+        c1_new_badge: 'YENİ: Canlı Fotoğraf Stüdyosu',
+        c1_f0: '★ YENİ: Canlı Fotoğraf &amp; <span lang="en">Somfy io</span> Stüdyosu',
         c1_arch: 'Kurumsal Avrupa Otoritesi · <span lang="en">Corporate Signature</span>',
         c1_desc: 'Bayedi’nin kurumsal çam yeşili ve fırçalanmış şampanya altın kimliğini anıtsal çerçeveli hero, sıcak fildişi teknik çizim sahneleri ve yönetici KPI bandıyla bütünleştiren amiral gemisi kurumsal web dili.',
         c1_f1: 'Anıtsal Altın Çerçeveli Hero', c1_f2: '7-Pin Villa Haritası', c1_f3: '3D / Patlatılmış CAD Toggle', c1_f4: 'Canlı 2027 EUR Hesaplayıcı',
@@ -944,6 +1000,8 @@
         hero_desc: 'Compare four distinct European design directions for Bayedi’s 2027 corporate website redesign and matching PDF catalogs — each powered by the verified 2027 EUR pricing matrix, 7-pin interactive villa map, 3D/exploded CAD views, 44 stock fabric codes, and B2B dealer desk.',
         m1: 'Distinct Web & PDF Concepts', m2: 'Architectural System Lines',
         m3: 'Verified 2027 EUR Cells', m4: 'Completed Project Records',
+        c1_new_badge: 'NEW: Live Photo Studio',
+        c1_f0: '★ NEW: Live Photo &amp; Somfy io Studio',
         c1_arch: 'European Corporate Authority · Corporate Signature',
         c1_desc: 'Bayedi’s signature pine green and brushed champagne-gold identity elevated with a framed monumental hero, warm ivory 3D technical stages, and a grounded 5-KPI executive bar.',
         c1_f1: 'Gold-Framed Monumental Hero', c1_f2: '7-Pin Villa Map', c1_f3: '3D / Exploded CAD Toggle', c1_f4: 'Live 2027 EUR Estimator',

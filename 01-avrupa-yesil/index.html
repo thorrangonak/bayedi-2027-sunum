@@ -689,6 +689,677 @@
       color: rgba(246, 245, 240, 0.74);
     }
 
+    /* ======================== LIVE PHOTO VISUALIZER STUDIO ======================== */
+    .studio-section {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(197, 160, 89, 0.09) 0%, transparent 60%),
+        var(--ivory-100);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .studio-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .studio-demos-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .studio-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-500), #B58E46);
+      color: var(--pine-950);
+      border: 1px solid rgba(197, 160, 89, 0.7);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(197, 160, 89, 0.24);
+      transition: all 0.2s ease;
+    }
+
+    .studio-upload-btn:hover {
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      transform: translateY(-1px);
+    }
+
+    .studio-demo-btn {
+      border: 1px solid var(--border-light);
+      background: var(--white);
+      color: var(--ink-700);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .studio-demo-btn:hover {
+      border-color: var(--gold-500);
+      color: var(--pine-800);
+    }
+
+    .studio-demo-btn.active {
+      background: var(--pine-800);
+      border-color: var(--pine-800);
+      color: var(--gold-300);
+      box-shadow: 0 4px 12px rgba(17, 45, 33, 0.18);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .studio-stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-canvas-card {
+      background: var(--pine-950);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .studio-canvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 16px;
+      background: rgba(8, 23, 17, 0.96);
+      border-bottom: 1px solid var(--gold-line-soft);
+    }
+
+    .studio-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-300);
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid var(--gold-line);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .studio-mode-pill.placed {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+
+    .studio-opening-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .opening-chip {
+      border: 1px solid var(--gold-line-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(246, 245, 240, 0.84);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .opening-chip.active {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: var(--pine-950);
+    }
+
+    .opening-chip:hover:not(.active):not(:disabled) {
+      border-color: var(--gold-400);
+      color: var(--gold-300);
+    }
+
+    .opening-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .studio-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 142 / 100;
+      background: #0B1913;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .studio-canvas-wrap.drag-over::after {
+      content: 'Fotoğrafı buraya bırakın';
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed var(--gold-400);
+      border-radius: var(--radius-sm);
+      background: rgba(8, 23, 17, 0.82);
+      color: var(--gold-300);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    #studioCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #studioCanvas.placed-cursor {
+      cursor: default;
+    }
+
+    #studioCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .studio-canvas-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(8, 23, 17, 0.96);
+      border-top: 1px solid var(--gold-line-soft);
+    }
+
+    .studio-hint-text {
+      font-size: 12px;
+      color: rgba(246, 245, 240, 0.72);
+    }
+
+    .studio-stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Motorized Somfy Situo 5 io Architectural Handset Dock */
+    @keyframes somfyPulse {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 10px rgba(215, 182, 115, 0.95); }
+      50% { transform: scale(1.25); opacity: 0.72; box-shadow: 0 0 18px rgba(16, 185, 129, 0.95); }
+    }
+
+    .remote-dock {
+      background: linear-gradient(155deg, #091A13 0%, #112D21 58%, #0A1B14 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      color: var(--ivory-100);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .remote-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gold-line-soft);
+    }
+
+    .remote-brand-plate {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .somfy-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .somfy-wordmark small {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+    }
+
+    .remote-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.72);
+      flex-shrink: 0;
+    }
+
+    .remote-led.moving {
+      background: var(--gold-400);
+      animation: somfyPulse 0.75s ease-in-out infinite;
+    }
+
+    .somfy-channel-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(5, 14, 10, 0.65);
+      border: 1px solid var(--gold-line-soft);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .somfy-ch-btn {
+      border: none;
+      background: transparent;
+      color: rgba(246, 245, 240, 0.72);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .somfy-ch-btn.active {
+      background: var(--gold-500);
+      color: var(--pine-950);
+    }
+
+    .somfy-ch-btn:disabled {
+      opacity: 0.30;
+      cursor: not-allowed;
+    }
+
+    .remote-main-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .somfy-handset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #1E2422 0%, #111614 100%);
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      border-radius: 999px;
+      padding: 5px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .remote-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 74px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ivory-100);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.1;
+      transition: all 0.18s ease;
+    }
+
+    .remote-btn span {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(246, 245, 240, 0.72);
+    }
+
+    .remote-btn:hover {
+      background: rgba(197, 160, 89, 0.22);
+      border-color: var(--gold-400);
+      color: var(--gold-300);
+    }
+
+    .remote-btn.remote-btn-my {
+      background: rgba(197, 160, 89, 0.16);
+      border-color: var(--gold-line);
+      color: var(--gold-300);
+      font-style: italic;
+      min-width: 78px;
+    }
+
+    .remote-btn.active-cmd {
+      background: linear-gradient(135deg, var(--gold-500), #B58E46);
+      border-color: var(--gold-300);
+      color: var(--pine-950);
+    }
+
+    .remote-btn.active-cmd span {
+      color: var(--pine-950);
+    }
+
+    .remote-slider-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+    }
+
+    .remote-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(246, 245, 240, 0.76);
+    }
+
+    .remote-slider-head strong {
+      color: var(--gold-300);
+      font-size: 13px;
+    }
+
+    .remote-slider-col input[type="range"] {
+      accent-color: var(--gold-500);
+    }
+
+    .before-after-btn {
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-300);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .before-after-btn.active {
+      background: var(--gold-500);
+      color: var(--pine-950);
+      border-color: var(--gold-500);
+    }
+
+    /* Right Studio Control Panel */
+    .studio-panel {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .studio-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .studio-block-head span {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pine-800);
+    }
+
+    .studio-block-head strong {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-600);
+    }
+
+    .studio-sys-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .studio-sys-btn {
+      border: 1.5px solid var(--border-light);
+      background: var(--ivory-100);
+      border-radius: var(--radius-sm);
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .studio-sys-btn strong {
+      display: block;
+      font-size: 12px;
+      color: var(--pine-800);
+    }
+
+    .studio-sys-btn span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+
+    .studio-sys-btn.active {
+      background: var(--pine-800);
+      border-color: var(--pine-800);
+    }
+
+    .studio-sys-btn.active strong {
+      color: var(--gold-300);
+    }
+
+    .studio-sys-btn.active span {
+      color: rgba(246, 245, 240, 0.78);
+    }
+
+    .ral-swatch-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ral-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(17, 45, 33, 0.22);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ral-swatch:hover {
+      transform: scale(1.08);
+    }
+
+    .ral-swatch.active {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.36);
+      transform: scale(1.08);
+    }
+
+    .ral-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ivory-100);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px 10px 4px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+
+    .ral-custom-wrap input[type="color"] {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .ral-note-pill {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--gold-600);
+      font-weight: 600;
+      display: none;
+    }
+
+    .ral-note-pill.visible {
+      display: block;
+    }
+
+    .studio-series-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .studio-series-btn {
+      border: 1px solid var(--border-light);
+      background: var(--ivory-100);
+      color: var(--ink-700);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .studio-series-btn.active {
+      background: var(--pine-800);
+      border-color: var(--pine-800);
+      color: var(--gold-300);
+    }
+
+    .fabric-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .fabric-swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ivory-100);
+      border: 1.5px solid var(--border-light);
+      border-radius: 6px;
+      padding: 7px 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .fabric-swatch-btn.active {
+      background: var(--white);
+      border-color: var(--gold-500);
+      box-shadow: 0 3px 10px rgba(197, 160, 89, 0.22);
+    }
+
+    .fabric-swatch-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.20);
+      flex-shrink: 0;
+    }
+
+    .fabric-swatch-meta strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--pine-800);
+      line-height: 1.2;
+    }
+
+    .fabric-swatch-meta span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-500);
+      line-height: 1.2;
+    }
+
+    .ambient-box {
+      background: var(--ivory-100);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .studio-action-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .studio-export-msg {
+      font-size: 11.5px;
+      color: var(--pine-700);
+      background: rgba(17, 45, 33, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      display: none;
+    }
+
+    .studio-export-msg.visible {
+      display: block;
+    }
+
     /* ======================== INTERACTIVE VILLA MAP ======================== */
     .villa-map-layout {
       display: grid;
@@ -2048,11 +2719,16 @@
         grid-template-columns: repeat(3, 1fr);
       }
       .villa-map-layout,
+      .studio-grid,
       .estimator-shell,
       .fabric-layout,
       .corp-story-grid,
       .b2b-grid {
         grid-template-columns: 1fr;
+      }
+      .remote-main-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
       .sectors-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -2112,12 +2788,24 @@
         font-size: 22px;
       }
       .est-system-grid,
+      .studio-sys-pills,
+      .studio-action-stack,
       .sliders-grid,
       .addons-grid,
       .dealer-props,
       .form-row-2,
       .sensor-list {
         grid-template-columns: 1fr;
+      }
+      .somfy-handset {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .remote-btn {
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 12px;
       }
       .estimator-controls,
       .estimator-summary {
@@ -2179,6 +2867,7 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links">
+          <li><a href="#studyo" data-i18n="nav_studio">Canlı Stüdyo</a></li>
           <li><a href="#harita" data-i18n="nav_map">Villa Haritası</a></li>
           <li><a href="#sistemler" data-i18n="nav_systems">Sistemler</a></li>
           <li><a href="#hesaplayici" data-i18n="nav_estimator">Fiyat Hesapla</a></li>
@@ -2196,6 +2885,7 @@
       </div>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#studyo" data-i18n="nav_studio">Canlı Stüdyo</a>
       <a href="#harita" data-i18n="nav_map">Villa Haritası</a>
       <a href="#sistemler" data-i18n="nav_systems">Sistemler</a>
       <a href="#hesaplayici" data-i18n="nav_estimator">Fiyat Hesapla</a>
@@ -2218,7 +2908,8 @@
             <h1 class="hero-title" data-i18n="hero_title">Nerede bir ışık varsa, orada <em>Bayedi gölge sistemleri</em> vardır.</h1>
             <p class="hero-sub" data-i18n="hero_sub">35 yılı aşkın üretim mühendisliği ile dikey ve tavan zip perde, motorlu mimari pergola ve tam kasetli tente sistemleri. Avrupa standartlarında üretim, 44 stok teknik kumaş ve küresel ihracat gücü.</p>
             <div class="hero-cta-row">
-              <a href="#sistemler" class="btn btn-gold" data-i18n="hero_cta_primary">Sistemleri Keşfet</a>
+              <a href="#studyo" class="btn btn-gold" data-i18n="hero_cta_studio">Fotoğrafında Dene</a>
+              <a href="#sistemler" class="btn btn-outline-gold" data-i18n="hero_cta_primary">Sistemleri Keşfet</a>
               <a href="#hesaplayici" class="btn btn-outline-gold" data-i18n="hero_cta_secondary">Anında Fiyat Hesapla</a>
             </div>
             <div class="hero-meta-line">
@@ -2261,6 +2952,147 @@
       </div>
     </div>
     <div class="hero-bottom-spacer"></div>
+  </section>
+
+  <!-- LIVE PHOTO PLACEMENT, COLOR & MOTORIZED VISUALIZER STUDIO -->
+  <section class="section studio-section" id="studyo">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 28px;">
+        <div class="section-header-left">
+          <span class="section-eyebrow" data-i18n="studio_eyebrow">Mekanında Dene · İnteraktif Görselleştirme</span>
+          <h2 class="section-title" data-i18n="studio_title">Canlı Fotoğraf, Renk &amp; Kumanda Stüdyosu</h2>
+          <p class="section-desc" data-i18n="studio_desc">Kendi villa, teras veya kış bahçesi fotoğrafınızı yükleyin ya da hazır mimari sahnelerden birini seçin; köşeleri hizalayın, RAL kasa ve teknik kumaş rengini belirleyip motorlu kumandayla anında açıp kapatın.</p>
+        </div>
+      </div>
+
+      <div class="studio-top-strip">
+        <div class="studio-demos-group">
+          <label class="studio-upload-btn" for="studioFileInput">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="studio_upload">Kendi Fotoğrafını Yükle</span>
+          </label>
+          <input type="file" id="studioFileInput" accept="image/*" style="display:none;" />
+
+          <button type="button" class="studio-demo-btn active" data-studio-demo="macro125" data-i18n="demo_1">Villa Teras (<span lang="en">BYD Macro 125</span>)</button>
+          <button type="button" class="studio-demo-btn" data-studio-demo="micro100" data-i18n="demo_2">Kış Bahçesi (<span lang="en">BYD Micro 100</span>)</button>
+          <button type="button" class="studio-demo-btn" data-studio-demo="skyluna" data-i18n="demo_3">Tavan Zip (<span lang="en">Sky Luna 1500</span>)</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- LEFT: INTERACTIVE PERSPECTIVE CANVAS + MOTORIZED REMOTE -->
+        <div class="studio-stage-column">
+          <div class="studio-canvas-card">
+            <div class="studio-canvas-header">
+              <span class="studio-mode-pill" id="studioModePill">Köşeleri Hizala Modu</span>
+              <div class="studio-opening-bar" id="studioOpeningBar"></div>
+            </div>
+
+            <div class="studio-canvas-wrap" id="studioCanvasWrap">
+              <canvas id="studioCanvas"></canvas>
+            </div>
+
+            <div class="studio-canvas-footer">
+              <span class="studio-hint-text" id="studioHintText">4 altın köşe tutamacını açıklığın köşelerine sürükleyin, ardından "Yerleştir &amp; Önizle" ile kilitleyin.</span>
+              <div class="studio-stage-actions">
+                <button type="button" class="opening-chip" id="btnAddOpening" data-i18n="studio_add_bay">+ Yeni Açıklık Ekle</button>
+                <button type="button" class="opening-chip" id="btnDelOpening" data-i18n="studio_del_bay">Açıklığı Sil</button>
+                <button type="button" class="opening-chip" id="btnResetStudio" data-i18n="studio_reset">Sıfırla</button>
+                <button type="button" class="btn btn-gold btn-sm" id="btnTogglePlaced">✓ Yerleştir &amp; Önizle</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOTORIZED SOMFY SITUO 5 IO HANDSET DOCK -->
+          <div class="remote-dock" aria-label="Somfy Situo io motorized remote">
+            <div class="remote-top-row">
+              <div class="remote-brand-plate">
+                <span class="remote-led" id="remoteLed"></span>
+                <div class="somfy-wordmark" lang="en">somfy <small>Situo 5 · io-homecontrol®</small></div>
+                <span style="font-size:11px; color:rgba(246,245,240,0.68);" id="remoteStatusText">Hazır</span>
+              </div>
+
+              <div class="somfy-channel-bar" id="somfyChannelBar" role="group" aria-label="Somfy io channels"></div>
+            </div>
+
+            <div class="remote-main-row">
+              <div class="somfy-handset" role="group" aria-label="Somfy Situo io controls">
+                <button type="button" class="remote-btn" id="btnMotorOpen" title="Aç / Open">▲<span data-i18n="motor_open">AÇ</span></button>
+                <button type="button" class="remote-btn remote-btn-my" id="btnMotorMy" title="Dur / Favori %55">my<span data-i18n="motor_my">DUR / %55</span></button>
+                <button type="button" class="remote-btn" id="btnMotorClose" title="Kapat / Close">▼<span data-i18n="motor_close">KAPAT</span></button>
+              </div>
+
+              <div class="remote-slider-col">
+                <div class="remote-slider-head tabular">
+                  <span data-i18n="motor_pos_lbl">Perde Konumu</span>
+                  <strong id="motorPosReadout">%62 Kapalı</strong>
+                </div>
+                <input type="range" id="studioPosSlider" min="0" max="100" step="1" value="62" aria-label="Blind position percentage" />
+              </div>
+
+              <button type="button" class="before-after-btn" id="btnBeforeAfter" data-i18n="studio_before_after">Önce / Sonra</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: ARCHITECTURAL SYSTEM, RAL & FABRIC CONTROLS -->
+        <aside class="studio-panel">
+          <div>
+            <div class="studio-block-head">
+              <span data-i18n="studio_sys_lbl">1. Sistem Profili</span>
+              <strong id="studioSysSummary" lang="en">BYD Macro 125</strong>
+            </div>
+            <div class="studio-sys-pills" id="studioSysPills">
+              <button type="button" class="studio-sys-btn" data-st-sys="micro100">
+                <strong lang="en">BYD Micro 100</strong>
+                <span>100 mm Kasa</span>
+              </button>
+              <button type="button" class="studio-sys-btn active" data-st-sys="macro125">
+                <strong lang="en">BYD Macro 125</strong>
+                <span>125 mm Kasa</span>
+              </button>
+              <button type="button" class="studio-sys-btn" data-st-sys="skyluna">
+                <strong lang="en">Sky Luna / Nova</strong>
+                <span data-i18n="studio_sys_ceiling">Tavan Zip</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="studio-block-head">
+              <span data-i18n="studio_ral_lbl">2. Alüminyum Kasa &amp; Ray Rengi (<span lang="en">RAL</span>)</span>
+              <strong id="studioRalSummary">RAL 7016 Antrasit</strong>
+            </div>
+            <div class="ral-swatch-row" id="studioRalRow"></div>
+            <div class="ral-note-pill" id="studioCustomRalNote" data-i18n="studio_ral_note">Özel RAL QUALICOAT toz boya seçildi (+2,00 € / kg).</div>
+          </div>
+
+          <div>
+            <div class="studio-block-head">
+              <span data-i18n="studio_fab_lbl">3. Teknik Kumaş &amp; Şeffaflık (<span lang="en">%</span>)</span>
+              <strong id="studioFabSummary" lang="en">B108-108 · %5</strong>
+            </div>
+            <div class="studio-series-tabs" id="studioSeriesTabs"></div>
+            <div class="fabric-swatch-grid" id="studioFabSwatches"></div>
+          </div>
+
+          <div class="ambient-box">
+            <div class="studio-block-head" style="margin-bottom:6px;">
+              <span data-i18n="studio_ambient_lbl">4. Ortam Işığı Uyumu</span>
+              <strong class="tabular" id="studioAmbientVal">0%</strong>
+            </div>
+            <input type="range" id="studioAmbientSlider" min="-35" max="35" step="1" value="0" aria-label="Ambient lighting match" />
+          </div>
+
+          <div class="studio-export-msg" id="studioExportMsg"></div>
+
+          <div class="studio-action-stack">
+            <button type="button" class="btn btn-outline-pine btn-sm" id="btnStudioDownload" data-i18n="studio_download">Görseli İndir (PNG)</button>
+            <button type="button" class="btn btn-pine btn-sm" id="btnStudioQuote" data-i18n="studio_to_quote">Bu Tasarımla Teklif İste →</button>
+          </div>
+        </aside>
+      </div>
+    </div>
   </section>
 
   <!-- INTERACTIVE VILLA APPLICATION MAP -->
@@ -3185,6 +4017,7 @@
         ribbon_pdf: '2027 PDF Katalog ↗',
         brand_sub_top: 'Avrupa 2027',
         brand_sub_bottom: 'Mimari Gölgelendirme',
+        nav_studio: 'Canlı Stüdyo',
         nav_map: 'Villa Haritası',
         nav_systems: 'Sistemler',
         nav_estimator: 'Fiyat Hesapla',
@@ -3195,8 +4028,32 @@
         hero_eyebrow: 'Avrupa Standartlarında · 2027 Koleksiyon',
         hero_title: 'Nerede bir ışık varsa, orada <em>Bayedi gölge sistemleri</em> vardır.',
         hero_sub: '35 yılı aşkın üretim mühendisliği ile dikey ve tavan zip perde, motorlu mimari pergola ve tam kasetli tente sistemleri. Avrupa standartlarında üretim, 44 stok teknik kumaş ve küresel ihracat gücü.',
+        hero_cta_studio: 'Fotoğrafında Dene',
         hero_cta_primary: 'Sistemleri Keşfet',
         hero_cta_secondary: 'Anında Fiyat Hesapla',
+        studio_eyebrow: 'Mekanında Dene · İnteraktif Görselleştirme',
+        studio_title: 'Canlı Fotoğraf, Renk &amp; Kumanda Stüdyosu',
+        studio_desc: 'Kendi villa, teras veya kış bahçesi fotoğrafınızı yükleyin ya da hazır mimari sahnelerden birini seçin; köşeleri hizalayın, RAL kasa ve teknik kumaş rengini belirleyip motorlu kumandayla anında açıp kapatın.',
+        studio_upload: 'Kendi Fotoğrafını Yükle',
+        demo_1: 'Villa Teras (<span lang="en">BYD Macro 125</span>)',
+        demo_2: 'Kış Bahçesi (<span lang="en">BYD Micro 100</span>)',
+        demo_3: 'Tavan Zip (<span lang="en">Sky Luna 1500</span>)',
+        studio_add_bay: '+ Yeni Açıklık Ekle',
+        studio_del_bay: 'Açıklığı Sil',
+        studio_reset: 'Sıfırla',
+        motor_open: 'AÇ',
+        motor_my: 'DUR / %55',
+        motor_close: 'KAPAT',
+        motor_pos_lbl: 'Perde Konumu',
+        studio_before_after: 'Önce / Sonra',
+        studio_sys_lbl: '1. Sistem Profili',
+        studio_sys_ceiling: 'Tavan Zip',
+        studio_ral_lbl: '2. Alüminyum Kasa &amp; Ray Rengi (<span lang="en">RAL</span>)',
+        studio_ral_note: 'Özel RAL QUALICOAT toz boya seçildi (+2,00 € / kg).',
+        studio_fab_lbl: '3. Teknik Kumaş &amp; Şeffaflık (<span lang="en">%</span>)',
+        studio_ambient_lbl: '4. Ortam Işığı Uyumu',
+        studio_download: 'Görseli İndir (PNG)',
+        studio_to_quote: 'Bu Tasarımla Teklif İste →',
         hero_meta_currency: '2027 EUR (€) Resmi Liste · KDV (%20) Hariç',
         hero_meta_catalog: '2027 Avrupa Kataloğu (PDF) →',
         hero_badge_sub: '7 Mimari Sistem Ailesi',
@@ -3274,6 +4131,7 @@
         ribbon_pdf: '2027 PDF Catalog ↗',
         brand_sub_top: 'Europe 2027',
         brand_sub_bottom: 'Architectural Shading',
+        nav_studio: 'Live Studio',
         nav_map: 'Villa Map',
         nav_systems: 'Systems',
         nav_estimator: 'Price Estimator',
@@ -3284,8 +4142,32 @@
         hero_eyebrow: 'European Architectural Precision · 2027 Collection',
         hero_title: 'Wherever there is light, <em>Bayedi architectural shading</em> stands ready.',
         hero_sub: 'Backed by 35+ years of manufacturing engineering — wind-locked vertical & ceiling zip screens, motorized pergolas, and full-cassette awnings with 44 stock technical fabrics and global export logistics.',
+        hero_cta_studio: 'Try on Your Photo',
         hero_cta_primary: 'Explore Systems',
         hero_cta_secondary: 'Instant Price Estimator',
+        studio_eyebrow: 'Try in Your Space · Live Architectural Visualizer',
+        studio_title: 'Live Photo, Color &amp; Motorized Control Studio',
+        studio_desc: 'Upload your own villa, terrace, or winter garden photo — or test a pre-calibrated architectural scene. Align corners, pick RAL aluminum &amp; technical fabric swatches, and glide the blinds open or closed live.',
+        studio_upload: 'Upload Your Photo',
+        demo_1: 'Villa Terrace (BYD Macro 125)',
+        demo_2: 'Winter Garden (BYD Micro 100)',
+        demo_3: 'Ceiling Zip (Sky Luna 1500)',
+        studio_add_bay: '+ Add Opening',
+        studio_del_bay: 'Remove Bay',
+        studio_reset: 'Reset',
+        motor_open: 'OPEN',
+        motor_my: 'STOP / 55%',
+        motor_close: 'CLOSE',
+        motor_pos_lbl: 'Blind Position',
+        studio_before_after: 'Before / After',
+        studio_sys_lbl: '1. System Profile',
+        studio_sys_ceiling: 'Ceiling Zip',
+        studio_ral_lbl: '2. Aluminum Cassette &amp; Rail (RAL)',
+        studio_ral_note: 'Custom RAL QUALICOAT powder coating selected (+2.00 € / kg).',
+        studio_fab_lbl: '3. Technical Fabric &amp; Openness (%)',
+        studio_ambient_lbl: '4. Ambient Lighting Match',
+        studio_download: 'Download Snapshot (PNG)',
+        studio_to_quote: 'Request Quote with Design →',
         hero_meta_currency: 'Official 2027 EUR (€) List · Excl. 20% VAT',
         hero_meta_catalog: '2027 European Catalog (PDF) →',
         hero_badge_sub: '7 Architectural System Lines',
@@ -3783,6 +4665,7 @@
       renderFabrics();
       renderAutomation();
       renderCorporateDynamic();
+      if (typeof renderStudioUI === 'function') renderStudioUI();
     }
 
     /* ======================== FORM TAB SWITCH ======================== */
@@ -3972,8 +4855,1151 @@
       document.getElementById('formSuccess').classList.remove('visible');
     });
 
+    /* =====================================================================
+       LIVE PHOTO PLACEMENT, COLOR & MOTORIZED VISUALIZER STUDIO (#studyo)
+       ===================================================================== */
+    const STUDIO_DEMOS = {
+      macro125: {
+        src: '../assets/photo_byd_macro_125.jpg',
+        system: 'macro125',
+        ralCode: 'RAL 7016',
+        series: 'helio',
+        swatchCode: 'B108-108',
+        position: 0.62,
+        openings: [
+          [
+            { x: 0.018, y: 0.042 },
+            { x: 0.392, y: 0.095 },
+            { x: 0.386, y: 0.680 },
+            { x: 0.018, y: 0.714 }
+          ],
+          [
+            { x: 0.422, y: 0.099 },
+            { x: 0.700, y: 0.138 },
+            { x: 0.692, y: 0.640 },
+            { x: 0.420, y: 0.674 }
+          ]
+        ]
+      },
+      micro100: {
+        src: '../assets/photo_byd_micro_100.jpg',
+        system: 'micro100',
+        ralCode: 'RAL 7016',
+        series: 'helio',
+        swatchCode: 'B102-102',
+        position: 0.56,
+        openings: [
+          [
+            { x: 0.164, y: 0.525 },
+            { x: 0.556, y: 0.398 },
+            { x: 0.556, y: 0.785 },
+            { x: 0.164, y: 0.768 }
+          ],
+          [
+            { x: 0.566, y: 0.402 },
+            { x: 0.763, y: 0.514 },
+            { x: 0.761, y: 0.782 },
+            { x: 0.566, y: 0.785 }
+          ]
+        ]
+      },
+      skyluna: {
+        src: '../assets/photo_sky_luna_1500.jpg',
+        system: 'skyluna',
+        ralCode: 'RAL 7016',
+        series: 'soltis92',
+        swatchCode: 'S92-2044',
+        position: 0.66,
+        openings: [
+          [
+            { x: 0.168, y: 0.402 },
+            { x: 0.602, y: 0.336 },
+            { x: 0.806, y: 0.453 },
+            { x: 0.348, y: 0.548 }
+          ]
+        ]
+      }
+    };
+
+    const STUDIO_PROFILES = {
+      micro100: { label: 'BYD Micro 100', formVal: 'BYD MICRO 100', cassetteH: 0.056, railW: 0.022, barH: 0.030 },
+      macro125: { label: 'BYD Macro 125', formVal: 'BYD MACRO 125', cassetteH: 0.070, railW: 0.028, barH: 0.036 },
+      skyluna:  { label: 'Sky Luna / Nova', formVal: 'SKY LUNA 1500', cassetteH: 0.076, railW: 0.032, barH: 0.042 }
+    };
+
+    const STUDIO_RALS = [
+      { code: 'RAL 7016', name_tr: 'Antrasit', name_en: 'Anthracite', hex: '#383E42' },
+      { code: 'RAL 9005', name_tr: 'Mat Siyah', name_en: 'Matte Black', hex: '#1A1D1F' },
+      { code: 'RAL 9016', name_tr: 'Beyaz', name_en: 'Traffic White', hex: '#F1F2EE' },
+      { code: 'RAL 1015', name_tr: 'Krem', name_en: 'Light Ivory', hex: '#E6DEC8' },
+      { code: 'RAL 8019', name_tr: 'Bronz', name_en: 'Grey Brown', hex: '#3E3632' },
+      { code: 'RAL 9006', name_tr: 'Gümüş', name_en: 'White Aluminium', hex: '#A3A8AC' },
+      { code: 'RAL 6009', name_tr: 'Bayedi Yeşili', name_en: 'Bayedi Pine', hex: '#1E352B' }
+    ];
+
+    const STUDIO_FABRICS = {
+      helio: {
+        name_tr: 'Copaco Helio (%5)', name_en: 'Copaco Helio (5%)',
+        openness: 5, opacity: 0.84, weaveContrast: 0.14, isPvc: false,
+        swatches: [
+          { code: 'B108-108', name_tr: 'Antrasit', name_en: 'Anthracite', hex: '#43464A' },
+          { code: 'B118-118', name_tr: 'Füme', name_en: 'Smoked Grey', hex: '#5D5F5E' },
+          { code: 'B107-107', name_tr: 'Koyu Gri', name_en: 'Dark Grey', hex: '#6E7274' },
+          { code: 'B102-102', name_tr: 'Kum Beji', name_en: 'Sand Beige', hex: '#C7BDA8' },
+          { code: 'B101-101', name_tr: 'Beyaz', name_en: 'White', hex: '#EAE8E0' },
+          { code: 'B110-110', name_tr: 'Siyah', name_en: 'Black', hex: '#232527' },
+          { code: 'B115-115', name_tr: 'Bronz', name_en: 'Bronze', hex: '#5C4F45' }
+        ]
+      },
+      soltis86: {
+        name_tr: 'Soltis 86 (%14)', name_en: 'Soltis 86 (14%)',
+        openness: 14, opacity: 0.69, weaveContrast: 0.18, isPvc: false,
+        swatches: [
+          { code: 'S86-2171', name_tr: 'Antrasit', name_en: 'Anthracite', hex: '#3A3E40' },
+          { code: 'S86-2047', name_tr: 'Kaya Grisi', name_en: 'Boulder Grey', hex: '#6E7172' },
+          { code: 'S86-2044', name_tr: 'Krem Beyaz', name_en: 'Pearl White', hex: '#DDDAD2' },
+          { code: 'S86-2135', name_tr: 'Taş Beji', name_en: 'Stone Beige', hex: '#9D978A' }
+        ]
+      },
+      soltis92: {
+        name_tr: 'Soltis 92 (%4)', name_en: 'Soltis 92 (4%)',
+        openness: 4, opacity: 0.88, weaveContrast: 0.12, isPvc: false,
+        swatches: [
+          { code: 'S92-2047', name_tr: 'Füme Gri', name_en: 'Slate Grey', hex: '#585C5D' },
+          { code: 'S92-2053', name_tr: 'Karbon Siyah', name_en: 'Carbon Black', hex: '#26292B' },
+          { code: 'S92-2044', name_tr: 'Krem Beyaz', name_en: 'Warm White', hex: '#E1DDD3' },
+          { code: 'S92-2167', name_tr: 'Bronz Kahve', name_en: 'Bronze Taupe', hex: '#837A6E' }
+        ]
+      },
+      blackout: {
+        name_tr: 'Blackout (%0)', name_en: 'Blackout (0%)',
+        openness: 0, opacity: 0.985, weaveContrast: 0.05, isPvc: false,
+        swatches: [
+          { code: 'BO-01', name_tr: 'Tam Siyah', name_en: 'Jet Black', hex: '#1D1F21' },
+          { code: 'BO-02', name_tr: 'Antrasit', name_en: 'Anthracite', hex: '#464A4C' },
+          { code: 'BO-03', name_tr: 'Kum Beji', name_en: 'Sand', hex: '#C7C0B2' },
+          { code: 'BO-04', name_tr: 'Opak Beyaz', name_en: 'Opaque White', hex: '#ECEAE3' }
+        ]
+      },
+      pvc: {
+        name_tr: 'Transparan PVC', name_en: 'Transparent PVC',
+        openness: 95, opacity: 0.14, weaveContrast: 0, isPvc: true,
+        swatches: [
+          { code: 'PVC-7016', name_tr: 'Antrasit Çerçeve', name_en: 'Anthracite Frame', hex: '#383E42' },
+          { code: 'PVC-9005', name_tr: 'Siyah Çerçeve', name_en: 'Black Frame', hex: '#1A1D1F' },
+          { code: 'PVC-9016', name_tr: 'Beyaz Çerçeve', name_en: 'White Frame', hex: '#ECECE7' },
+          { code: 'PVC-8019', name_tr: 'Bronz Çerçeve', name_en: 'Bronze Frame', hex: '#433833' }
+        ]
+      }
+    };
+
+    const studioState = {
+      demoKey: 'macro125',
+      isCustomUpload: false,
+      image: null,
+      imgRect: { x: 0, y: 0, w: 1, h: 1 },
+      system: 'macro125',
+      ralCode: 'RAL 7016',
+      ralHex: '#383E42',
+      isCustomRal: false,
+      series: 'helio',
+      swatchCode: 'B108-108',
+      swatchHex: '#43464A',
+      position: 0.62,
+      openingPositions: [0.62, 0.62],
+      channel: 'ALL', // '0' | '1' | '2' | 'ALL'
+      ambient: 0,
+      placed: false,
+      beforeMode: false,
+      openings: [],
+      activeOpening: 0,
+      drag: null, // { opIdx, ptIdx }
+      animRaf: null,
+      animTarget: null
+    };
+
+    function getTargetIndices() {
+      if (studioState.channel === 'ALL') return studioState.openings.map((_, i) => i);
+      const idx = Number(studioState.channel);
+      return idx < studioState.openings.length ? [idx] : [0];
+    }
+
+    function getDisplayPosition() {
+      const idxs = getTargetIndices();
+      const sum = idxs.reduce((acc, i) => acc + (studioState.openingPositions[i] ?? studioState.position), 0);
+      return sum / idxs.length;
+    }
+
+    const studioCanvas = document.getElementById('studioCanvas');
+    const studioCtx = studioCanvas.getContext('2d');
+    const weaveCache = new Map();
+
+    function cloneOpenings(ops) {
+      return ops.map(q => q.map(p => ({ x: p.x, y: p.y })));
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function shiftColor(hex, delta) {
+      const { r, g, b } = hexToRgb(hex);
+      const cl = v => Math.max(0, Math.min(255, Math.round(v)));
+      return `rgb(${cl(r + delta)}, ${cl(g + delta)}, ${cl(b + delta)})`;
+    }
+
+    function getWeaveTile(hex, ambient, contrast) {
+      const key = `${hex}_${ambient}_${contrast}`;
+      if (weaveCache.has(key)) return weaveCache.get(key);
+      const tile = document.createElement('canvas');
+      tile.width = 16;
+      tile.height = 16;
+      const tctx = tile.getContext('2d');
+      const { r, g, b } = hexToRgb(hex);
+      const adj = v => Math.max(0, Math.min(255, Math.round(v + ambient * 1.45)));
+      const br = adj(r), bg = adj(g), bb = adj(b);
+
+      tctx.fillStyle = `rgb(${br},${bg},${bb})`;
+      tctx.fillRect(0, 0, 16, 16);
+
+      // Subtle basket-weave fiberglass warp & weft threads
+      const hi = Math.round(34 * contrast * 5);
+      const lo = Math.round(28 * contrast * 5);
+      tctx.fillStyle = `rgba(${Math.min(255, br + hi)},${Math.min(255, bg + hi)},${Math.min(255, bb + hi)}, 0.36)`;
+      for (let y = 0; y < 16; y += 4) {
+        tctx.fillRect(0, y, 16, 1.4);
+      }
+      tctx.fillStyle = `rgba(${Math.max(0, br - lo)},${Math.max(0, bg - lo)},${Math.max(0, bb - lo)}, 0.42)`;
+      for (let x = 0; x < 16; x += 4) {
+        tctx.fillRect(x, 0, 1.3, 16);
+      }
+      // Micro pore dots
+      tctx.fillStyle = `rgba(0,0,0, ${Math.min(0.26, contrast * 1.1)})`;
+      for (let y = 2; y < 16; y += 4) {
+        for (let x = 2; x < 16; x += 4) {
+          tctx.fillRect(x, y, 1, 1);
+        }
+      }
+      if (weaveCache.size > 40) weaveCache.clear();
+      weaveCache.set(key, tile);
+      return tile;
+    }
+
+    function bilerpPt(quad, u, v) {
+      const [tl, tr, br, bl] = quad;
+      const tx = tl.x + (tr.x - tl.x) * u;
+      const ty = tl.y + (tr.y - tl.y) * u;
+      const bx = bl.x + (br.x - bl.x) * u;
+      const by = bl.y + (br.y - bl.y) * u;
+      return { x: tx + (bx - tx) * v, y: ty + (by - ty) * v };
+    }
+
+    function drawQuadPath(ctx, p0, p1, p2, p3) {
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.closePath();
+    }
+
+    function drawPerspectiveBlind(ctx, quadPx, opts) {
+      const { profile, ralHex, fabSeries, swatchHex, position, ambient } = opts;
+      const cH = profile.cassetteH;
+      const rW = profile.railW;
+      const bH = profile.barH;
+      const ambShift = ambient * 1.4;
+
+      const P = (u, v) => bilerpPt(quadPx, u, v);
+
+      // 1. Subtle opening depth shadow under cassette
+      ctx.save();
+      const sTL = P(0, cH);
+      const sTR = P(1, cH);
+      const sBR = P(1, Math.min(1, cH + 0.085));
+      const sBL = P(0, Math.min(1, cH + 0.085));
+      const topMid = P(0.5, cH);
+      const botMid = P(0.5, Math.min(1, cH + 0.085));
+      const casGrad = ctx.createLinearGradient(topMid.x, topMid.y, botMid.x, botMid.y);
+      casGrad.addColorStop(0, 'rgba(0,0,0,0.44)');
+      casGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      drawQuadPath(ctx, sTL, sTR, sBR, sBL);
+      ctx.fillStyle = casGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Extruded Left & Right Zip Guide Rails (full height)
+      const drawRail = (u0, u1) => {
+        const p0 = P(u0, cH * 0.6);
+        const p1 = P(u1, cH * 0.6);
+        const p2 = P(u1, 1);
+        const p3 = P(u0, 1);
+        const g = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
+        g.addColorStop(0, shiftColor(ralHex, -26 + ambShift));
+        g.addColorStop(0.35, shiftColor(ralHex, 24 + ambShift));
+        g.addColorStop(0.7, shiftColor(ralHex, -4 + ambShift));
+        g.addColorStop(1, shiftColor(ralHex, -34 + ambShift));
+        ctx.save();
+        drawQuadPath(ctx, p0, p1, p2, p3);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.30)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawRail(0, rW);
+      drawRail(1 - rW, 1);
+
+      // 3. Fabric or Transparent PVC Sheet
+      const travelSpan = Math.max(0.01, 1 - cH - bH);
+      const bottomV = cH + travelSpan * position;
+
+      if (position > 0.012) {
+        const fTL = P(rW * 0.92, cH * 0.92);
+        const fTR = P(1 - rW * 0.92, cH * 0.92);
+        const fBR = P(1 - rW * 0.92, bottomV);
+        const fBL = P(rW * 0.92, bottomV);
+
+        if (fabSeries.isPvc) {
+          // Crystal-clear optical PVC center + colored welded perimeter border
+          ctx.save();
+          drawQuadPath(ctx, fTL, fTR, fBR, fBL);
+          ctx.clip();
+
+          // Glossy clear glass tint & diagonal daylight specular sheen
+          const gSheen = ctx.createLinearGradient(fTL.x, fTL.y, fBR.x, fBR.y);
+          gSheen.addColorStop(0.0, 'rgba(232, 245, 255, 0.22)');
+          gSheen.addColorStop(0.28, 'rgba(255, 255, 255, 0.05)');
+          gSheen.addColorStop(0.46, 'rgba(255, 255, 255, 0.28)');
+          gSheen.addColorStop(0.56, 'rgba(235, 246, 255, 0.07)');
+          gSheen.addColorStop(0.84, 'rgba(255, 255, 255, 0.16)');
+          gSheen.addColorStop(1.0, 'rgba(210, 232, 246, 0.20)');
+          ctx.fillStyle = gSheen;
+          ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+          // Welded colored perimeter frame around PVC window
+          const bU = 0.078;
+          const bV = Math.min(0.095, (bottomV - cH) * 0.24);
+          const uL = rW * 0.92, uR = 1 - rW * 0.92;
+          const vT = cH * 0.92, vB = bottomV;
+          const borderFill = shiftColor(swatchHex, ambShift);
+          ctx.fillStyle = borderFill;
+          // Top weld strip
+          drawQuadPath(ctx, P(uL, vT), P(uR, vT), P(uR, vT + bV), P(uL, vT + bV)); ctx.fill();
+          // Bottom weld strip
+          drawQuadPath(ctx, P(uL, vB - bV), P(uR, vB - bV), P(uR, vB), P(uL, vB)); ctx.fill();
+          // Left weld strip
+          drawQuadPath(ctx, P(uL, vT), P(uL + bU, vT), P(uL + bU, vB), P(uL, vB)); ctx.fill();
+          // Right weld strip
+          drawQuadPath(ctx, P(uR - bU, vT), P(uR, vT), P(uR, vB), P(uR - bU, vB)); ctx.fill();
+
+          // Fine welded inner seam line
+          drawQuadPath(ctx, P(uL + bU, vT + bV), P(uR - bU, vT + bV), P(uR - bU, vB - bV), P(uL + bU, vB - bV));
+          ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // Technical woven fiberglass / Soltis / Blackout fabric with optical openness
+          ctx.save();
+          drawQuadPath(ctx, fTL, fTR, fBR, fBL);
+          ctx.clip();
+
+          const tile = getWeaveTile(swatchHex, ambient, fabSeries.weaveContrast);
+          const pat = ctx.createPattern(tile, 'repeat');
+
+          // Align weave texture with the opening's top architectural slope
+          const dx = fTR.x - fTL.x;
+          const dy = fTR.y - fTL.y;
+          const ang = Math.atan2(dy, dx);
+
+          ctx.globalAlpha = fabSeries.opacity;
+          ctx.save();
+          ctx.translate(fTL.x, fTL.y);
+          ctx.rotate(ang);
+          ctx.fillStyle = pat;
+          const span = Math.hypot(fBR.x - fTL.x, fBR.y - fTL.y) + Math.hypot(fTR.x - fBL.x, fTR.y - fBL.y);
+          ctx.fillRect(-span * 0.5, -span * 0.2, span * 1.8, span * 1.6);
+          ctx.restore();
+
+          // Architectural daylight gradient + upper cassette shadow across fabric
+          ctx.globalAlpha = 1;
+          const fMidT = P(0.5, cH);
+          const fMidB = P(0.5, bottomV);
+          const shadeGrad = ctx.createLinearGradient(fMidT.x, fMidT.y, fMidB.x, fMidB.y);
+          shadeGrad.addColorStop(0, 'rgba(0,0,0,0.34)');
+          shadeGrad.addColorStop(0.14, 'rgba(0,0,0,0.06)');
+          shadeGrad.addColorStop(0.55, 'rgba(255,255,255,0.04)');
+          shadeGrad.addColorStop(1, 'rgba(0,0,0,0.12)');
+          ctx.fillStyle = shadeGrad;
+          drawQuadPath(ctx, fTL, fTR, fBR, fBL);
+          ctx.fill();
+
+          // Subtle side zip-rail inner shadow for 3D depth
+          const lMid = P(rW, (cH + bottomV) * 0.5);
+          const rMid = P(1 - rW, (cH + bottomV) * 0.5);
+          const sideGrad = ctx.createLinearGradient(lMid.x, lMid.y, rMid.x, rMid.y);
+          sideGrad.addColorStop(0, 'rgba(0,0,0,0.22)');
+          sideGrad.addColorStop(0.06, 'rgba(0,0,0,0)');
+          sideGrad.addColorStop(0.94, 'rgba(0,0,0,0)');
+          sideGrad.addColorStop(1, 'rgba(0,0,0,0.22)');
+          ctx.fillStyle = sideGrad;
+          drawQuadPath(ctx, fTL, fTR, fBR, fBL);
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      // 4. Moving Weighted Aluminum Bottom Bar + Cast Shadow
+      const barTopV = Math.max(cH * 0.85, bottomV - bH * 0.12);
+      const barBotV = Math.min(1, barTopV + bH);
+      const bTL = P(rW * 0.72, barTopV);
+      const bTR = P(1 - rW * 0.72, barTopV);
+      const bBR = P(1 - rW * 0.72, barBotV);
+      const bBL = P(rW * 0.72, barBotV);
+
+      // Soft cast shadow below bottom bar
+      if (barBotV < 0.98) {
+        const shBotV = Math.min(1, barBotV + 0.04);
+        const sbT = P(0.5, barBotV);
+        const sbB = P(0.5, shBotV);
+        const bShGrad = ctx.createLinearGradient(sbT.x, sbT.y, sbB.x, sbB.y);
+        bShGrad.addColorStop(0, 'rgba(0,0,0,0.34)');
+        bShGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save();
+        drawQuadPath(ctx, bBL, bBR, P(1 - rW * 0.72, shBotV), P(rW * 0.72, shBotV));
+        ctx.fillStyle = bShGrad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Bottom bar metallic extrusion
+      ctx.save();
+      const bmT = P(0.5, barTopV), bmB = P(0.5, barBotV);
+      const barGrad = ctx.createLinearGradient(bmT.x, bmT.y, bmB.x, bmB.y);
+      barGrad.addColorStop(0, shiftColor(ralHex, 28 + ambShift));
+      barGrad.addColorStop(0.45, shiftColor(ralHex, 2 + ambShift));
+      barGrad.addColorStop(0.82, shiftColor(ralHex, -28 + ambShift));
+      barGrad.addColorStop(1, '#121415'); // EPDM bottom rubber seal
+      drawQuadPath(ctx, bTL, bTR, bBR, bBL);
+      ctx.fillStyle = barGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Top Extruded Aluminum Cassette Box (drawn last so fabric retracts cleanly inside!)
+      const cTL = P(-0.008, -0.004);
+      const cTR = P(1.008, -0.004);
+      const cBR = P(1.008, cH);
+      const cBL = P(-0.008, cH);
+      ctx.save();
+      const cmT = P(0.5, 0), cmB = P(0.5, cH);
+      const cGrad = ctx.createLinearGradient(cmT.x, cmT.y, cmB.x, cmB.y);
+      cGrad.addColorStop(0, shiftColor(ralHex, 34 + ambShift));
+      cGrad.addColorStop(0.24, shiftColor(ralHex, 14 + ambShift));
+      cGrad.addColorStop(0.68, shiftColor(ralHex, -8 + ambShift));
+      cGrad.addColorStop(0.92, shiftColor(ralHex, -36 + ambShift));
+      cGrad.addColorStop(1, 'rgba(10,12,14,0.92)');
+      drawQuadPath(ctx, cTL, cTR, cBR, cBL);
+      ctx.fillStyle = cGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.36)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Specular top chamfer edge on cassette
+      ctx.beginPath();
+      ctx.moveTo(cTL.x, cTL.y + 1.2);
+      ctx.lineTo(cTR.x, cTR.y + 1.2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function computeImageRect(cw, ch, img) {
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = cw / ch;
+      let w, h, x, y;
+      if (ir > cr) {
+        w = cw; h = cw / ir; x = 0; y = (ch - h) / 2;
+      } else {
+        h = ch; w = ch * ir; y = 0; x = (cw - w) / 2;
+      }
+      return { x, y, w, h };
+    }
+
+    function normToCanvas(pt, rect) {
+      return { x: rect.x + pt.x * rect.w, y: rect.y + pt.y * rect.h };
+    }
+
+    function renderStudioCanvas(targetCtx = studioCtx, customW = null, customH = null, exportMode = false) {
+      const dpr = exportMode ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      let cw, ch;
+      if (exportMode) {
+        cw = customW;
+        ch = customH;
+      } else {
+        const box = studioCanvas.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        cw = Math.round(box.width * dpr);
+        ch = Math.round(box.height * dpr);
+        if (studioCanvas.width !== cw || studioCanvas.height !== ch) {
+          studioCanvas.width = cw;
+          studioCanvas.height = ch;
+        }
+      }
+
+      targetCtx.save();
+      targetCtx.setTransform(1, 0, 0, 1, 0, 0);
+      targetCtx.fillStyle = '#0B1913';
+      targetCtx.fillRect(0, 0, cw, ch);
+
+      if (!studioState.image || !studioState.image.complete || !studioState.image.naturalWidth) {
+        targetCtx.restore();
+        return;
+      }
+
+      const rect = computeImageRect(cw, ch, studioState.image);
+      if (!exportMode) studioState.imgRect = rect;
+
+      targetCtx.drawImage(studioState.image, rect.x, rect.y, rect.w, rect.h);
+
+      const profile = STUDIO_PROFILES[studioState.system];
+      const fabSeries = STUDIO_FABRICS[studioState.series];
+
+      if (!studioState.beforeMode || exportMode) {
+        studioState.openings.forEach((op, opIdx) => {
+          const quadPx = op.map(pt => normToCanvas(pt, rect));
+          drawPerspectiveBlind(targetCtx, quadPx, {
+            profile,
+            ralHex: studioState.ralHex,
+            fabSeries,
+            swatchHex: studioState.swatchHex,
+            position: studioState.openingPositions[opIdx] ?? studioState.position,
+            ambient: studioState.ambient
+          });
+        });
+      }
+
+      // Before-mode comparison tag
+      if (studioState.beforeMode && !exportMode) {
+        const pad = 14 * dpr;
+        targetCtx.fillStyle = 'rgba(8, 23, 17, 0.88)';
+        targetCtx.strokeStyle = '#C5A059';
+        targetCtx.lineWidth = 1.2 * dpr;
+        const label = lang === 'tr' ? 'ÖNCE · HAM FOTOĞRAF' : 'BEFORE · ORIGINAL PHOTO';
+        targetCtx.font = `700 ${11.5 * dpr}px "Plus Jakarta Sans", sans-serif`;
+        const tw = targetCtx.measureText(label).width + 24 * dpr;
+        targetCtx.beginPath();
+        targetCtx.roundRect(pad, pad, tw, 30 * dpr, 99 * dpr);
+        targetCtx.fill();
+        targetCtx.stroke();
+        targetCtx.fillStyle = '#E7CE98';
+        targetCtx.fillText(label, pad + 12 * dpr, pad + 19 * dpr);
+      }
+
+      // Interactive Placement Guides & Brushed-Gold Corner Handles (hidden in Placed/Preview & Export modes)
+      if (!studioState.placed && !studioState.beforeMode && !exportMode) {
+        studioState.openings.forEach((op, opIdx) => {
+          const isActive = opIdx === studioState.activeOpening;
+          const q = op.map(pt => normToCanvas(pt, rect));
+
+          targetCtx.save();
+          drawQuadPath(targetCtx, q[0], q[1], q[2], q[3]);
+          targetCtx.setLineDash([7 * dpr, 5 * dpr]);
+          targetCtx.strokeStyle = isActive ? '#E7CE98' : 'rgba(197, 160, 89, 0.55)';
+          targetCtx.lineWidth = (isActive ? 2.2 : 1.4) * dpr;
+          targetCtx.stroke();
+          targetCtx.setLineDash([]);
+
+          // Opening badge near top-center
+          const midTop = { x: (q[0].x + q[1].x) / 2, y: (q[0].y + q[1].y) / 2 };
+          const tag = `${lang === 'tr' ? 'AÇIKLIK' : 'BAY'} ${opIdx + 1}`;
+          targetCtx.font = `700 ${10.5 * dpr}px "Plus Jakarta Sans", sans-serif`;
+          const tw = targetCtx.measureText(tag).width + 18 * dpr;
+          const th = 22 * dpr;
+          targetCtx.fillStyle = isActive ? 'rgba(11, 30, 22, 0.92)' : 'rgba(11, 30, 22, 0.72)';
+          targetCtx.strokeStyle = isActive ? '#C5A059' : 'rgba(197, 160, 89, 0.4)';
+          targetCtx.lineWidth = 1.2 * dpr;
+          targetCtx.beginPath();
+          targetCtx.roundRect(midTop.x - tw / 2, midTop.y - th / 2, tw, th, 99 * dpr);
+          targetCtx.fill();
+          targetCtx.stroke();
+          targetCtx.fillStyle = isActive ? '#E7CE98' : 'rgba(246, 245, 240, 0.78)';
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.fillText(tag, midTop.x, midTop.y + 0.5 * dpr);
+
+          // 4 touch-friendly brushed-gold corner handles on active opening
+          if (isActive) {
+            const labels = ['1', '2', '3', '4'];
+            q.forEach((pt, pi) => {
+              const R = 12.5 * dpr;
+              targetCtx.beginPath();
+              targetCtx.arc(pt.x, pt.y, R + 2.5 * dpr, 0, Math.PI * 2);
+              targetCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+              targetCtx.fill();
+
+              targetCtx.beginPath();
+              targetCtx.arc(pt.x, pt.y, R, 0, Math.PI * 2);
+              targetCtx.fillStyle = '#C5A059';
+              targetCtx.fill();
+
+              targetCtx.beginPath();
+              targetCtx.arc(pt.x, pt.y, R * 0.56, 0, Math.PI * 2);
+              targetCtx.fillStyle = '#0B1E16';
+              targetCtx.fill();
+
+              targetCtx.fillStyle = '#E7CE98';
+              targetCtx.font = `800 ${9.5 * dpr}px "Plus Jakarta Sans", sans-serif`;
+              targetCtx.textAlign = 'center';
+              targetCtx.textBaseline = 'middle';
+              targetCtx.fillText(labels[pi], pt.x, pt.y + 0.5 * dpr);
+            });
+          }
+          targetCtx.restore();
+        });
+      }
+
+      targetCtx.restore();
+    }
+
+    function renderStudioUI() {
+      // Demo buttons
+      document.querySelectorAll('[data-studio-demo]').forEach(btn => {
+        btn.classList.toggle('active', !studioState.isCustomUpload && btn.dataset.studioDemo === studioState.demoKey);
+      });
+
+      // Mode pill & place button
+      const pill = document.getElementById('studioModePill');
+      const placeBtn = document.getElementById('btnTogglePlaced');
+      const hint = document.getElementById('studioHintText');
+      if (studioState.placed) {
+        pill.className = 'studio-mode-pill placed';
+        pill.textContent = lang === 'tr' ? '● Yerleştirildi · Kumanda Modu' : '● Placed · Control Mode';
+        placeBtn.textContent = lang === 'tr' ? '✎ Köşeleri Düzenle' : '✎ Edit Corners';
+        hint.textContent = lang === 'tr'
+          ? 'Köşe tutamaçları gizlendi. Alttaki motorlu kumandadan perdeyi açıp kapatabilir veya renk değiştirebilirsiniz.'
+          : 'Handles hidden cleanly. Operate the motorized remote below or switch RAL & fabric colors live.';
+        studioCanvas.classList.add('placed-cursor');
+      } else {
+        pill.className = 'studio-mode-pill';
+        pill.textContent = lang === 'tr' ? '◆ Köşeleri Hizala Modu' : '◆ Align Corners Mode';
+        placeBtn.textContent = lang === 'tr' ? '✓ Yerleştir & Önizle' : '✓ Place & Preview';
+        hint.textContent = lang === 'tr'
+          ? '4 altın köşe tutamacını açıklığın köşelerine sürükleyin, ardından "Yerleştir & Önizle" ile kilitleyin.'
+          : 'Drag the 4 brushed-gold handles to your opening corners, then lock with "Place & Preview".';
+        studioCanvas.classList.remove('placed-cursor');
+      }
+
+      // Opening chips
+      const opBar = document.getElementById('studioOpeningBar');
+      opBar.innerHTML = studioState.openings.map((_, idx) => `
+        <button type="button" class="opening-chip ${idx === studioState.activeOpening ? 'active' : ''}" data-sel-opening="${idx}">
+          ${lang === 'tr' ? 'Açıklık' : 'Bay'} ${idx + 1}
+        </button>
+      `).join('');
+      document.getElementById('btnAddOpening').disabled = studioState.openings.length >= 3;
+      document.getElementById('btnDelOpening').disabled = studioState.openings.length <= 1;
+
+      // Somfy Situo 5 io Channel Bar (CH 1 · CH 2 · CH 3 · ALL)
+      if (studioState.channel !== 'ALL' && Number(studioState.channel) >= studioState.openings.length) {
+        studioState.channel = 'ALL';
+      }
+      const chItems = [
+        { id: '0', label: 'CH 1', disabled: studioState.openings.length < 1 },
+        { id: '1', label: 'CH 2', disabled: studioState.openings.length < 2 },
+        { id: '2', label: 'CH 3', disabled: studioState.openings.length < 3 },
+        { id: 'ALL', label: 'ALL', disabled: false }
+      ];
+      document.getElementById('somfyChannelBar').innerHTML = chItems.map(c => `
+        <button type="button" class="somfy-ch-btn ${studioState.channel === c.id ? 'active' : ''}" data-somfy-ch="${c.id}" ${c.disabled ? 'disabled' : ''}>${c.label}</button>
+      `).join('');
+
+      // Remote readout & before/after
+      const dispPos = getDisplayPosition();
+      const pct = Math.round(dispPos * 100);
+      document.getElementById('studioPosSlider').value = pct;
+      const chPrefix = studioState.channel === 'ALL' ? '' : `CH ${Number(studioState.channel) + 1} · `;
+      document.getElementById('motorPosReadout').textContent = chPrefix + (lang === 'tr'
+        ? (pct === 0 ? '%0 Açık' : (pct === 100 ? '%100 Kapalı' : `%${pct} Kapalı`))
+        : (pct === 0 ? '0% Open' : (pct === 100 ? '100% Closed' : `${pct}% Closed`)));
+
+      const led = document.getElementById('remoteLed');
+      const statusTxt = document.getElementById('remoteStatusText');
+      const isMoving = Boolean(studioState.animRaf);
+      led.classList.toggle('moving', isMoving);
+      if (isMoving) {
+        statusTxt.textContent = studioState.animTarget === 0
+          ? (lang === 'tr' ? 'Yukarı Toplanıyor...' : 'Opening Upward...')
+          : (studioState.animTarget === 0.55
+            ? (lang === 'tr' ? 'my Favori Konuma Gidiyor (%55)...' : 'Moving to my Favorite (55%)...')
+            : (lang === 'tr' ? 'Aşağı İndiriliyor...' : 'Closing Downward...'));
+      } else {
+        statusTxt.textContent = lang === 'tr' ? 'Hazır' : 'Ready';
+      }
+
+      document.getElementById('btnMotorOpen').classList.toggle('active-cmd', isMoving && studioState.animTarget === 0);
+      document.getElementById('btnMotorMy').classList.toggle('active-cmd', isMoving && studioState.animTarget === 0.55);
+      document.getElementById('btnMotorClose').classList.toggle('active-cmd', isMoving && studioState.animTarget === 1);
+      document.getElementById('btnBeforeAfter').classList.toggle('active', studioState.beforeMode);
+
+      // System profile pills
+      document.querySelectorAll('[data-st-sys]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.stSys === studioState.system);
+      });
+      document.getElementById('studioSysSummary').textContent = STUDIO_PROFILES[studioState.system].label;
+
+      // RAL swatches + custom picker
+      const ralObj = STUDIO_RALS.find(r => r.code === studioState.ralCode);
+      document.getElementById('studioRalSummary').textContent = studioState.isCustomRal
+        ? `${lang === 'tr' ? 'Özel RAL' : 'Custom RAL'} (${studioState.ralHex.toUpperCase()})`
+        : `${ralObj.code} ${lang === 'tr' ? ralObj.name_tr : ralObj.name_en}`;
+      document.getElementById('studioCustomRalNote').classList.toggle('visible', studioState.isCustomRal);
+
+      document.getElementById('studioRalRow').innerHTML = STUDIO_RALS.map(r => `
+        <button type="button" class="ral-swatch ${!studioState.isCustomRal && studioState.ralCode === r.code ? 'active' : ''}"
+          data-st-ral="${r.code}" title="${r.code} ${lang === 'tr' ? r.name_tr : r.name_en}"
+          aria-label="${r.code} ${lang === 'tr' ? r.name_tr : r.name_en}"
+          style="background:${r.hex};"></button>
+      `).join('') + `
+        <label class="ral-custom-wrap" title="${lang === 'tr' ? 'Özel RAL Renk Seç' : 'Custom RAL Color'}">
+          <input type="color" id="studioCustomRalInput" value="${studioState.ralHex}" />
+          <span>${lang === 'tr' ? 'Özel RAL' : 'Custom'}</span>
+        </label>
+      `;
+
+      document.getElementById('studioCustomRalInput').addEventListener('input', e => {
+        studioState.isCustomRal = true;
+        studioState.ralCode = 'CUSTOM RAL';
+        studioState.ralHex = e.target.value;
+        renderStudioUI();
+      });
+
+      // Fabric series tabs & swatches
+      const activeSeries = STUDIO_FABRICS[studioState.series];
+      document.getElementById('studioSeriesTabs').innerHTML = Object.entries(STUDIO_FABRICS).map(([k, s]) => `
+        <button type="button" class="studio-series-btn ${studioState.series === k ? 'active' : ''}" data-st-series="${k}">
+          ${lang === 'tr' ? s.name_tr : s.name_en}
+        </button>
+      `).join('');
+
+      const activeSw = activeSeries.swatches.find(s => s.code === studioState.swatchCode) || activeSeries.swatches[0];
+      studioState.swatchCode = activeSw.code;
+      studioState.swatchHex = activeSw.hex;
+
+      document.getElementById('studioFabSummary').textContent = activeSeries.isPvc
+        ? `${activeSw.code} · PVC`
+        : `${activeSw.code} · ${lang === 'tr' ? '%' + activeSeries.openness : activeSeries.openness + '%'}`;
+
+      document.getElementById('studioFabSwatches').innerHTML = activeSeries.swatches.map(sw => `
+        <button type="button" class="fabric-swatch-btn ${studioState.swatchCode === sw.code ? 'active' : ''}" data-st-swatch="${sw.code}">
+          <span class="fabric-swatch-chip" style="background:${activeSeries.isPvc ? `linear-gradient(135deg, ${sw.hex} 0%, ${sw.hex} 34%, #E8F4FA 35%, #E8F4FA 65%, ${sw.hex} 66%)` : sw.hex};"></span>
+          <span class="fabric-swatch-meta">
+            <strong lang="en">${sw.code}</strong>
+            <span>${lang === 'tr' ? sw.name_tr : sw.name_en}</span>
+          </span>
+        </button>
+      `).join('');
+
+      document.getElementById('studioAmbientSlider').value = studioState.ambient;
+      document.getElementById('studioAmbientVal').textContent = (studioState.ambient > 0 ? '+' : '') + studioState.ambient + '%';
+
+      renderStudioCanvas();
+    }
+
+    function loadStudioImage(src, onReady) {
+      const img = new Image();
+      img.onload = () => {
+        studioState.image = img;
+        if (onReady) onReady();
+        renderStudioUI();
+      };
+      img.src = src;
+    }
+
+    function loadStudioDemo(key) {
+      stopMotorAnimation();
+      const d = STUDIO_DEMOS[key];
+      if (!d) return;
+      studioState.demoKey = key;
+      studioState.isCustomUpload = false;
+      studioState.system = d.system;
+      studioState.ralCode = d.ralCode;
+      studioState.ralHex = (STUDIO_RALS.find(r => r.code === d.ralCode) || STUDIO_RALS[0]).hex;
+      studioState.isCustomRal = false;
+      studioState.series = d.series;
+      studioState.swatchCode = d.swatchCode;
+      const sw = STUDIO_FABRICS[d.series].swatches.find(s => s.code === d.swatchCode) || STUDIO_FABRICS[d.series].swatches[0];
+      studioState.swatchHex = sw.hex;
+      studioState.position = d.position;
+      studioState.openings = cloneOpenings(d.openings);
+      studioState.openingPositions = d.openings.map(() => d.position);
+      studioState.channel = 'ALL';
+      studioState.activeOpening = 0;
+      studioState.beforeMode = false;
+      document.getElementById('studioExportMsg').classList.remove('visible');
+      loadStudioImage(d.src);
+    }
+
+    function handleStudioFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      stopMotorAnimation();
+      const reader = new FileReader();
+      reader.onload = ev => {
+        studioState.isCustomUpload = true;
+        studioState.placed = false;
+        studioState.beforeMode = false;
+        studioState.position = 0.62;
+        studioState.openings = [[
+          { x: 0.18, y: 0.16 },
+          { x: 0.82, y: 0.16 },
+          { x: 0.82, y: 0.82 },
+          { x: 0.18, y: 0.82 }
+        ]];
+        studioState.openingPositions = [0.62];
+        studioState.channel = 'ALL';
+        studioState.activeOpening = 0;
+        document.getElementById('studioExportMsg').classList.remove('visible');
+        loadStudioImage(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function stopMotorAnimation() {
+      if (studioState.animRaf) {
+        cancelAnimationFrame(studioState.animRaf);
+        studioState.animRaf = null;
+        studioState.animTarget = null;
+        renderStudioUI();
+      }
+    }
+
+    function animateMotorTo(targetPos) {
+      stopMotorAnimation();
+      studioState.beforeMode = false;
+      const targets = getTargetIndices();
+      const startPositions = targets.map(i => studioState.openingPositions[i] ?? studioState.position);
+      const maxDist = Math.max(...startPositions.map(p => Math.abs(targetPos - p)));
+      if (maxDist < 0.005) {
+        targets.forEach(i => { studioState.openingPositions[i] = targetPos; });
+        studioState.position = getDisplayPosition();
+        renderStudioUI();
+        return;
+      }
+      const duration = Math.max(320, maxDist * 1500);
+      const startTime = performance.now();
+      studioState.animTarget = targetPos;
+      renderStudioUI();
+
+      const step = now => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        targets.forEach((opIdx, k) => {
+          studioState.openingPositions[opIdx] = startPositions[k] + (targetPos - startPositions[k]) * eased;
+        });
+        studioState.position = getDisplayPosition();
+
+        const pct = Math.round(studioState.position * 100);
+        const chPrefix = studioState.channel === 'ALL' ? '' : `CH ${Number(studioState.channel) + 1} · `;
+        document.getElementById('studioPosSlider').value = pct;
+        document.getElementById('motorPosReadout').textContent = chPrefix + (lang === 'tr'
+          ? (pct === 0 ? '%0 Açık' : (pct === 100 ? '%100 Kapalı' : `%${pct} Kapalı`))
+          : (pct === 0 ? '0% Open' : (pct === 100 ? '100% Closed' : `${pct}% Closed`)));
+        renderStudioCanvas();
+
+        if (t < 1) {
+          studioState.animRaf = requestAnimationFrame(step);
+        } else {
+          targets.forEach(i => { studioState.openingPositions[i] = targetPos; });
+          studioState.position = getDisplayPosition();
+          studioState.animRaf = null;
+          studioState.animTarget = null;
+          renderStudioUI();
+        }
+      };
+      studioState.animRaf = requestAnimationFrame(step);
+    }
+
+    // Pointer events for 4-corner dragging (mouse + touch)
+    function canvasEventPos(ev) {
+      const box = studioCanvas.getBoundingClientRect();
+      const dpr = studioCanvas.width / box.width;
+      return { x: (ev.clientX - box.left) * dpr, y: (ev.clientY - box.top) * dpr, dpr };
+    }
+
+    function pointInQuad(pt, q) {
+      // Ray-casting for 4-vertex polygon
+      let inside = false;
+      for (let i = 0, j = 3; i < 4; j = i++) {
+        const xi = q[i].x, yi = q[i].y, xj = q[j].x, yj = q[j].y;
+        const intersect = ((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 0.0001) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    studioCanvas.addEventListener('pointerdown', ev => {
+      if (studioState.placed || studioState.beforeMode) return;
+      const pos = canvasEventPos(ev);
+      const hitR = 26 * pos.dpr;
+      const activeOp = studioState.openings[studioState.activeOpening];
+      const activeQuad = activeOp.map(p => normToCanvas(p, studioState.imgRect));
+
+      for (let i = 0; i < 4; i++) {
+        if (Math.hypot(pos.x - activeQuad[i].x, pos.y - activeQuad[i].y) <= hitR) {
+          studioState.drag = { opIdx: studioState.activeOpening, ptIdx: i };
+          studioCanvas.setPointerCapture(ev.pointerId);
+          studioCanvas.classList.add('dragging');
+          return;
+        }
+      }
+
+      // Allow selecting another opening by tapping inside it
+      for (let oi = 0; oi < studioState.openings.length; oi++) {
+        const q = studioState.openings[oi].map(p => normToCanvas(p, studioState.imgRect));
+        if (pointInQuad(pos, q)) {
+          studioState.activeOpening = oi;
+          renderStudioUI();
+          return;
+        }
+      }
+    });
+
+    studioCanvas.addEventListener('pointermove', ev => {
+      if (!studioState.drag) return;
+      const pos = canvasEventPos(ev);
+      const r = studioState.imgRect;
+      const nx = Math.max(0.004, Math.min(0.996, (pos.x - r.x) / r.w));
+      const ny = Math.max(0.004, Math.min(0.996, (pos.y - r.y) / r.h));
+      studioState.openings[studioState.drag.opIdx][studioState.drag.ptIdx] = { x: nx, y: ny };
+      renderStudioCanvas();
+    });
+
+    const endStudioDrag = () => {
+      studioState.drag = null;
+      studioCanvas.classList.remove('dragging');
+    };
+    studioCanvas.addEventListener('pointerup', endStudioDrag);
+    studioCanvas.addEventListener('pointercancel', endStudioDrag);
+
+    // Drag & Drop upload onto canvas stage
+    const studioWrap = document.getElementById('studioCanvasWrap');
+    ['dragenter', 'dragover'].forEach(evt => {
+      studioWrap.addEventListener(evt, e => { e.preventDefault(); studioWrap.classList.add('drag-over'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      studioWrap.addEventListener(evt, e => { e.preventDefault(); studioWrap.classList.remove('drag-over'); });
+    });
+    studioWrap.addEventListener('drop', e => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleStudioFile(f);
+    });
+
+    document.getElementById('studioFileInput').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) handleStudioFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // Studio UI click delegates
+    document.getElementById('studyo').addEventListener('click', e => {
+      const demoBtn = e.target.closest('[data-studio-demo]');
+      if (demoBtn) { loadStudioDemo(demoBtn.dataset.studioDemo); return; }
+
+      const chBtn = e.target.closest('[data-somfy-ch]');
+      if (chBtn && !chBtn.disabled) {
+        stopMotorAnimation();
+        studioState.channel = chBtn.dataset.somfyCh;
+        studioState.position = getDisplayPosition();
+        renderStudioUI();
+        return;
+      }
+
+      const opSel = e.target.closest('[data-sel-opening]');
+      if (opSel) { studioState.activeOpening = Number(opSel.dataset.selOpening); renderStudioUI(); return; }
+
+      const sysBtn = e.target.closest('[data-st-sys]');
+      if (sysBtn) { studioState.system = sysBtn.dataset.stSys; renderStudioUI(); return; }
+
+      const ralBtn = e.target.closest('[data-st-ral]');
+      if (ralBtn) {
+        const r = STUDIO_RALS.find(x => x.code === ralBtn.dataset.stRal);
+        if (r) { studioState.isCustomRal = false; studioState.ralCode = r.code; studioState.ralHex = r.hex; renderStudioUI(); }
+        return;
+      }
+
+      const serBtn = e.target.closest('[data-st-series]');
+      if (serBtn) {
+        studioState.series = serBtn.dataset.stSeries;
+        const first = STUDIO_FABRICS[studioState.series].swatches[0];
+        studioState.swatchCode = first.code;
+        studioState.swatchHex = first.hex;
+        renderStudioUI();
+        return;
+      }
+
+      const swBtn = e.target.closest('[data-st-swatch]');
+      if (swBtn) {
+        const sw = STUDIO_FABRICS[studioState.series].swatches.find(x => x.code === swBtn.dataset.stSwatch);
+        if (sw) { studioState.swatchCode = sw.code; studioState.swatchHex = sw.hex; renderStudioUI(); }
+      }
+    });
+
+    document.getElementById('btnTogglePlaced').addEventListener('click', () => {
+      studioState.placed = !studioState.placed;
+      studioState.beforeMode = false;
+      renderStudioUI();
+    });
+
+    document.getElementById('btnAddOpening').addEventListener('click', () => {
+      if (studioState.openings.length >= 3) return;
+      const offset = studioState.openings.length * 0.08;
+      studioState.openings.push([
+        { x: Math.min(0.60, 0.22 + offset), y: 0.18 },
+        { x: Math.min(0.94, 0.56 + offset), y: 0.18 },
+        { x: Math.min(0.94, 0.56 + offset), y: 0.72 },
+        { x: Math.min(0.60, 0.22 + offset), y: 0.72 }
+      ]);
+      studioState.openingPositions.push(studioState.position);
+      studioState.activeOpening = studioState.openings.length - 1;
+      studioState.placed = false;
+      renderStudioUI();
+    });
+
+    document.getElementById('btnDelOpening').addEventListener('click', () => {
+      if (studioState.openings.length <= 1) return;
+      studioState.openings.splice(studioState.activeOpening, 1);
+      studioState.openingPositions.splice(studioState.activeOpening, 1);
+      studioState.activeOpening = Math.max(0, studioState.activeOpening - 1);
+      renderStudioUI();
+    });
+
+    document.getElementById('btnResetStudio').addEventListener('click', () => {
+      if (studioState.isCustomUpload) {
+        studioState.openings = [[
+          { x: 0.18, y: 0.16 }, { x: 0.82, y: 0.16 }, { x: 0.82, y: 0.82 }, { x: 0.18, y: 0.82 }
+        ]];
+        studioState.openingPositions = [0.62];
+        studioState.channel = 'ALL';
+        studioState.activeOpening = 0;
+        studioState.placed = false;
+        studioState.position = 0.62;
+        studioState.ambient = 0;
+        renderStudioUI();
+      } else {
+        studioState.placed = false;
+        studioState.ambient = 0;
+        loadStudioDemo(studioState.demoKey);
+      }
+    });
+
+    document.getElementById('btnMotorOpen').addEventListener('click', () => animateMotorTo(0));
+    document.getElementById('btnMotorMy').addEventListener('click', () => {
+      if (studioState.animRaf) stopMotorAnimation();
+      else animateMotorTo(0.55);
+    });
+    document.getElementById('btnMotorClose').addEventListener('click', () => animateMotorTo(1));
+
+    document.getElementById('studioPosSlider').addEventListener('input', e => {
+      stopMotorAnimation();
+      studioState.beforeMode = false;
+      const val = Number(e.target.value) / 100;
+      getTargetIndices().forEach(i => { studioState.openingPositions[i] = val; });
+      studioState.position = getDisplayPosition();
+      renderStudioUI();
+    });
+
+    document.getElementById('btnBeforeAfter').addEventListener('click', () => {
+      studioState.beforeMode = !studioState.beforeMode;
+      renderStudioUI();
+    });
+
+    document.getElementById('studioAmbientSlider').addEventListener('input', e => {
+      studioState.ambient = Number(e.target.value);
+      renderStudioUI();
+    });
+
+    // High-res PNG Snapshot Export with Bayedi Architectural Spec Bar
+    document.getElementById('btnStudioDownload').addEventListener('click', () => {
+      const msgEl = document.getElementById('studioExportMsg');
+      if (!studioState.image || !studioState.image.naturalWidth) return;
+      try {
+        const expW = 1400;
+        const imgH = Math.round(expW * (studioState.image.naturalHeight / studioState.image.naturalWidth));
+        const barH = 64;
+        const expCanvas = document.createElement('canvas');
+        expCanvas.width = expW;
+        expCanvas.height = imgH + barH;
+        const ectx = expCanvas.getContext('2d');
+
+        renderStudioCanvas(ectx, expW, imgH, true);
+
+        // Clean Bayedi pine & gold bottom spec ribbon
+        ectx.fillStyle = '#0B1E16';
+        ectx.fillRect(0, imgH, expW, barH);
+        ectx.fillStyle = '#C5A059';
+        ectx.fillRect(0, imgH, expW, 2);
+
+        const prof = STUDIO_PROFILES[studioState.system].label;
+        const fab = STUDIO_FABRICS[studioState.series];
+        const ralTxt = studioState.isCustomRal ? `Özel RAL (${studioState.ralHex.toUpperCase()})` : studioState.ralCode;
+        const specLine = `BAYEDİ 2027  ·  ${prof}  ·  ${ralTxt}  ·  ${lang === 'tr' ? fab.name_tr : fab.name_en} (${studioState.swatchCode})  ·  %${Math.round(studioState.position * 100)}`;
+        ectx.fillStyle = '#E7CE98';
+        ectx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        ectx.textBaseline = 'middle';
+        ectx.fillText(specLine, 28, imgH + barH / 2 + 1);
+        ectx.textAlign = 'right';
+        ectx.fillStyle = 'rgba(246,245,240,0.75)';
+        ectx.font = '500 17px "Plus Jakarta Sans", sans-serif';
+        ectx.fillText('www.bayedi.com.tr · +90 (216) 475 15 15', expW - 28, imgH + barH / 2 + 1);
+
+        const dataUrl = expCanvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `bayedi-${studioState.system}-${studioState.swatchCode.toLowerCase()}.png`;
+        link.href = dataUrl;
+        link.click();
+
+        msgEl.textContent = lang === 'tr'
+          ? '✓ Yüksek çözünürlüklü PNG tasarım önizlemeniz indirildi.'
+          : '✓ High-resolution PNG design snapshot downloaded.';
+        msgEl.classList.add('visible');
+      } catch (err) {
+        msgEl.textContent = lang === 'tr'
+          ? 'Not: Yerel file:// modunda hazır demo görsellerinin indirilmesi tarayıcı güvenliğiyle kısıtlanır. Kendi fotoğrafınızı yüklediğinizde veya canlı web sitesinde PNG anında iner.'
+          : 'Note: Browser security blocks PNG export on local file:// demo images. Upload your own photo or use the live HTTPS site for instant PNG download.';
+        msgEl.classList.add('visible');
+      }
+    });
+
+    // Transfer Studio Design to B2B Quote Form
+    document.getElementById('btnStudioQuote').addEventListener('click', () => {
+      setFormTab('quote');
+      const prof = STUDIO_PROFILES[studioState.system];
+      const fab = STUDIO_FABRICS[studioState.series];
+      const ralTxt = studioState.isCustomRal ? `Özel RAL (${studioState.ralHex.toUpperCase()})` : studioState.ralCode;
+      document.getElementById('fSystem').value = prof.formVal;
+
+      const summary = `${prof.label} | ${ralTxt} | ${lang === 'tr' ? fab.name_tr : fab.name_en} (${studioState.swatchCode}) | ${studioState.openings.length} ${lang === 'tr' ? 'Açıklık' : 'Opening(s)'}`;
+      document.getElementById('fNotes').value = (lang === 'tr' ? 'Canlı Stüdyo Tasarımı: ' : 'Live Studio Design: ') + summary;
+
+      const banner = document.getElementById('prefillBanner');
+      banner.textContent = (lang === 'tr' ? 'Canlı Stüdyodan aktarıldı: ' : 'Pre-filled from Live Studio: ') + summary;
+      banner.classList.add('visible');
+      document.getElementById('teklif').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    window.addEventListener('resize', () => renderStudioCanvas(), { passive: true });
+
     // Initial render
     applyLanguage('tr');
+    loadStudioDemo('macro125');
   </script>
 </body>
 </html>
